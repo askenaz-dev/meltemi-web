@@ -8,6 +8,7 @@
 
 import type { AccountView } from "../account-view.js";
 import type { Ctx, Route } from "../context.js";
+import { readBody } from "../http.js";
 import { callLimits } from "../limits.js";
 import { verifyProductRequest } from "../product-call.js";
 import { sessionFromToken, type CurrentSession } from "../session.js";
@@ -31,37 +32,6 @@ export function apiJson(value: unknown, status = 200): Response {
 /** A refusal: `{ "error": "<code>" }`. */
 export function apiError(code: string, status: number): Response {
   return apiJson({ error: code }, status);
-}
-
-/** The body as UTF-8 text, read through the cap; undefined when it is longer or not UTF-8. */
-async function readBody(request: Request): Promise<string | undefined> {
-  const declared = Number(request.headers.get("Content-Length") ?? "0");
-  if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) return undefined;
-  if (!request.body) return "";
-  const reader = request.body.getReader();
-  const chunks: Uint8Array[] = [];
-  let size = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    size += value.byteLength;
-    if (size > MAX_BODY_BYTES) {
-      await reader.cancel().catch(() => {});
-      return undefined;
-    }
-    chunks.push(value);
-  }
-  const bytes = new Uint8Array(size);
-  let offset = 0;
-  for (const chunk of chunks) {
-    bytes.set(chunk, offset);
-    offset += chunk.byteLength;
-  }
-  try {
-    return new TextDecoder("utf-8", { fatal: true, ignoreBOM: false }).decode(bytes);
-  } catch {
-    return undefined;
-  }
 }
 
 /** A JSON object body; an empty body is an empty object. Undefined for anything else. */
@@ -91,7 +61,7 @@ interface Caller {
  */
 async function productCaller(ctx: Ctx): Promise<Caller | Response> {
   const { request, config, env, deps } = ctx;
-  const body = await readBody(request);
+  const body = await readBody(request, MAX_BODY_BYTES);
   if (body === undefined) return apiError("request.invalid", 400);
   const signed = await verifyProductRequest(
     request,

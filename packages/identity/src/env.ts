@@ -16,6 +16,12 @@ export interface D1Like {
   batch(statements: D1PreparedLike[]): Promise<unknown[]>;
 }
 
+/** The private namespace boundary, shared by the Worker and Node tests. */
+export interface RelayNamespace {
+  idFromName(name: string): object;
+  get(id: object): { fetch(request: Request | string): Promise<Response> };
+}
+
 /**
  * What `wrangler.jsonc` (vars), `.dev.vars` (development values) and the secrets give the
  * service. Everything is a string; `config.ts` reads it. In production each secret arrives as a
@@ -53,6 +59,9 @@ export interface Env {
   readonly [secret: `EVENTS_SECRET_${string}`]: string | undefined;
 
   readonly DB: D1Like;
+  /** Opt in on the isolated pilot Worker. */
+  readonly NATIVE_REMOTE_ENABLED?: string;
+  readonly NATIVE_RELAY?: RelayNamespace;
   /** Private hosted Diagrams administration entrypoint; never called by a browser directly. */
   readonly DIAGRAMS_ADMIN?: { fetch(request: Request): Promise<Response> };
   /** Explicitly separate staging data and authorization from production. */

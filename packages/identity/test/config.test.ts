@@ -567,10 +567,12 @@ describe("wrangler.jsonc", () => {
 function envNames() {
   const source = read(PACKAGE, "src", "env.ts");
   const names = [...source.matchAll(/^\s*readonly ([A-Z][A-Z0-9_]*)\??:/gm)].map((m) => m[1]!);
+  const isBinding = (name: string) =>
+    name === "DB" || name === "NATIVE_RELAY" || name.startsWith("DIAGRAMS_ADMIN");
   return {
     all: names,
-    binding: names.filter((name) => name === "DB" || name.startsWith("DIAGRAMS_ADMIN")),
-    variables: names.filter((name) => name !== "DB" && !name.startsWith("DIAGRAMS_ADMIN")),
+    binding: names.filter(isBinding),
+    variables: names.filter((name) => !isBinding(name)),
     perProductSecrets: /\[\w+: `EVENTS_SECRET_\$\{string\}`\]/.test(source),
   };
 }
@@ -612,7 +614,7 @@ describe(".dev.vars.example", () => {
         "STATE_SECRET",
       ]),
     );
-    expect(env.binding).toEqual(["DB", "DIAGRAMS_ADMIN", "DIAGRAMS_ADMIN_STAGING"]);
+    expect(env.binding).toEqual(["DB", "NATIVE_RELAY", "DIAGRAMS_ADMIN", "DIAGRAMS_ADMIN_STAGING"]);
     expect(env.perProductSecrets).toBe(true);
   });
 

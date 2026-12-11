@@ -10,6 +10,10 @@
     "enabled": true,
     "logs": { "enabled": true, "invocation_logs": true },
   },
+  "durable_objects": {
+    "bindings": [{ "name": "NATIVE_RELAY", "class_name": "NativeRelay" }],
+  },
+  "migrations": [{ "tag": "native-relay-v1", "new_sqlite_classes": ["NativeRelay"] }],
   "d1_databases": [
     {
       "binding": "DB",

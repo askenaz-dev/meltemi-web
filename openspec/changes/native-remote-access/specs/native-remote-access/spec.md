@@ -2,7 +2,7 @@
 
 ### Requirement: Authenticate native installations with a bound authorization code
 
-Identity SHALL confirm the account in a system browser and SHALL bind the native exchange to a registered redirect, client, and PKCE challenge.
+Identity SHALL confirm the account on its fixed approval route in the system browser and SHALL bind the one-time native exchange to the installation's S256 challenge.
 
 #### Scenario: Reuse or incorrect verifier
 
@@ -11,7 +11,7 @@ Identity SHALL confirm the account in a system browser and SHALL bind the native
 
 ### Requirement: Authorize a single host and device scope
 
-The relay SHALL require scoped grants for the host and phone. The host SHALL independently authorize the phone for its bridge.
+The relay SHALL require scoped, single-use tickets for the host and phone. The host SHALL independently authorize the phone for its bridge.
 
 #### Scenario: Same account on an unpaired phone
 
