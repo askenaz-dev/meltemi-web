@@ -18,7 +18,7 @@ permissions:
   actions: read
 
 concurrency:
-  # Shared with infra-apply: Wrangler must not change Worker metadata during its saved plan/apply.
+  # Shared with Workspace's lease for the Terraform plan and apply.
   group: production-reconciliation
   cancel-in-progress: false
   queue: max
@@ -161,7 +161,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           SOURCE_SHA: ${{ needs.source.outputs.sha }}
         run: node ../.automation/scripts/ci-source.mjs current
-      # Terraform declares meltemi-docs (infra-apply, the same queue). An upload before it would
+      # Workspace Terraform declares meltemi-docs. An upload before it would
       # create the Worker outside Terraform and stop the apply that declares it, so until then the
       # job says so and uploads nothing; the next deploy (a dispatch of this workflow) uploads it.
       - name: Terraform has declared the portal's Worker

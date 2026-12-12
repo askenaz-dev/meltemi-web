@@ -1,7 +1,7 @@
 name: CI
 
 # Every push to main and every pull request: the types, the style, the build and the tests of the
-# whole workspace, the site in a browser, and the infrastructure's own checks. Nothing here
+# whole workspace and the site in a browser. Nothing here
 # deploys, publishes or reads a secret.
 
 on:
@@ -55,25 +55,3 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm site:browser
       - run: pnpm docs:browser
-
-  infrastructure:
-    name: Terraform (formatting, validity, tests with mocked providers)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: hashicorp/setup-terraform@v3
-        with:
-          terraform_version: "~1.15"
-          terraform_wrapper: false
-      - name: Formatting
-        working-directory: packages/infra
-        run: terraform fmt -check -recursive
-      - name: Providers (no backend, no credentials)
-        working-directory: packages/infra
-        run: terraform init -backend=false -input=false
-      - name: Validity
-        working-directory: packages/infra
-        run: terraform validate
-      - name: The stages, planned against mocked providers
-        working-directory: packages/infra
-        run: terraform test
