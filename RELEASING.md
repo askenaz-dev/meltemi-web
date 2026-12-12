@@ -1,7 +1,7 @@
 # Releases and deployment
 
 Every push to `main` runs CI. A successful **push/main CI run in this repository** starts
-`release.yml`, `deploy.yml` and `infra-apply.yml`. Each validates the run again through GitHub's
+`release.yml` and `deploy.yml`. Each validates the run again through GitHub's
 API: workflow id/path, repository, branch, event, completed success and ancestry to main. PR CI,
 forks, arbitrary successful workflows and direct tags do not publish.
 
@@ -51,15 +51,12 @@ that do not replace it. Published releases are never reopened or overwritten.
 
 ## Current production
 
-Deploy and infrastructure apply require CI success **and** that the SHA is still current main.
-They check main again immediately before the first deployment or the saved Terraform plan's apply.
-An old recovery still publishes its immutable release, but cannot roll production or infrastructure
-back. All current approved pushes reconcile production; there are no path filters. Terraform
-changes still belong in reviewed code; nothing runs `apply` locally.
+Deploy requires CI success **and** checks that its source is still current main immediately
+before deployment. An older recovery may publish its immutable release. Every current approved
+push reconciles production. Terraform reconciliation runs in the private Meltemi Workspace.
 
-Deploy and apply share the `production-reconciliation` workflow concurrency group, with no
-cancellation and `queue: max`. The queue covers Terraform's plan as well as apply, so a Web
-deployment cannot change Worker metadata during the provider's consistency check. Releases use
+Web deploy and the infrastructure lease share the retained `production-reconciliation` workflow
+concurrency group. Workspace holds the lease throughout Terraform plan and apply. Releases use
 their separate queue. GitHub concurrency is scoped to this repository; it does not coordinate
 deployments initiated by the Diagrams repository.
 
@@ -78,7 +75,6 @@ Use the workflow's **Run workflow** on main and enter the successful CI run id (
 ```sh
 gh workflow run release.yml --ref main -f ci_run_id=123456789
 gh workflow run deploy.yml --ref main -f ci_run_id=123456789
-gh workflow run infra-apply.yml --ref main -f ci_run_id=123456789
 ```
 
 These commands do not bypass validation. Fix failed CI and rerun it first. For partial channel
@@ -89,6 +85,6 @@ dispatch the original successful CI id; the source tags preserve the assigned ve
 packages. Diagrams' legacy `VSCE_PAT` resource also remains optional for its historical recovery;
 new Marketplace publication can use publisher-configured GitHub OIDC. `OVSX_PAT` is separate.
 
-Local tests use injected GitHub/registry answers and mocked Terraform providers. A successful
+Local Web tests use injected GitHub and registry answers. A successful
 local run does not prove production credentials or remote publication: inspect all channels in
 the first approved main execution and record any required account configuration.

@@ -63,8 +63,6 @@ importers:
 
   packages/identity: {}
 
-  packages/infra: {}
-
   packages/ocean: {}
 
   packages/site:

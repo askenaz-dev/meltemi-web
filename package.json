@@ -25,12 +25,7 @@
     "docs:build": "pnpm --filter @meltemi/docs --fail-if-no-match run build",
     "docs:dev": "pnpm --filter @meltemi/docs --fail-if-no-match run dev",
     "docs:browser": "pnpm --filter @meltemi/docs --fail-if-no-match run browser",
-    "docs:tokens": "pnpm --filter @meltemi/docs --fail-if-no-match run tokens",
-    "infra:fmt": "pnpm --filter @meltemi/infra --fail-if-no-match run fmt",
-    "infra:validate": "pnpm --filter @meltemi/infra --fail-if-no-match run validate",
-    "infra:test": "pnpm --filter @meltemi/infra --fail-if-no-match run test:terraform",
-    "registrar:nameservers": "node packages/infra/scripts/dynadot-nameservers.mjs",
-    "infra:bootstrap": "node scripts/bootstrap.mjs"
+    "docs:tokens": "pnpm --filter @meltemi/docs --fail-if-no-match run tokens"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "5.20261019.1",

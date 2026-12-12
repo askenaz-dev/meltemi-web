@@ -12,7 +12,7 @@ one as a layer; the web holds what both share. Decided on 13 October 2026
 | ------------------------------------------------------------------------------------------------------- | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
 | **Meltemi IDE**, [`askenaz-dev/meltemi`](https://github.com/askenaz-dev/meltemi)                        | `C:\meltemi\repositories\ide`      | The agentic IDE: desktop app, terminal app and the `meltemid` daemon; the design system and the brand sources                                                                                | Downloads from GitHub Releases                                                                          | Rust, Svelte                                                      |
 | **Meltemi Diagrams**, [`askenaz-dev/meltemi-diagrams`](https://github.com/askenaz-dev/meltemi-diagrams) | `C:\meltemi\repositories\diagrams` | The `.meltemi` language, the CLI, the VS Code extension, the playground, and the hosted service (`packages/cloud`: accounts' projects, versions, sharing, collaboration, published catalogs) | `diagrams.meltemi.dev`, `meltemi.page`; staging: `staging.diagrams.meltemi.dev`, `staging.meltemi.page` | TypeScript, pnpm, Cloudflare Workers, D1, R2, KV, Durable Objects |
-| **Meltemi Web**, [`askenaz-dev/meltemi-web`](https://github.com/askenaz-dev/meltemi-web)                | `C:\meltemi\repositories\web`      | The product site, the shared identity service, the documentation portal (`packages/docs`), and the family's infrastructure as code (`packages/infra`)                                        | `meltemi.dev`, `id.meltemi.dev`, `docs.meltemi.dev`                                                     | TypeScript, pnpm, Cloudflare Workers, D1, Workers AI              |
+| **Meltemi Web**, [`askenaz-dev/meltemi-web`](https://github.com/askenaz-dev/meltemi-web)                | `C:\meltemi\repositories\web`      | The product site, the shared identity service, the documentation portal (`packages/docs`)                                                                                                    | `meltemi.dev`, `id.meltemi.dev`, `docs.meltemi.dev`                                                     | TypeScript, pnpm, Cloudflare Workers, D1, Workers AI              |
 
 The IDE repository served the site from its `site/` folder through GitHub Pages until the
 `product-site` change moved it here. Its change `release-con-el-push` then removed `site/`, the
@@ -33,7 +33,6 @@ C:\meltemi\repositories\web                Meltemi Web, this repository (clone o
   ├── packages/site       the product site          (product-site change)
   ├── packages/identity   the identity service      (identity-service change)
   ├── packages/docs       the documentation portal  (docs-portal change)
-  ├── packages/infra      the family's infrastructure as code (delivery change)
   ├── docs/               this map and the decisions
   └── openspec/           changes and specifications
 ```
@@ -51,7 +50,7 @@ C:\meltemi\repositories\web                Meltemi Web, this repository (clone o
 | `staging.meltemi.page`         | Staging twin of `meltemi.page`, reading staging's D1 and R2                    | Meltemi Diagrams, `packages/cloud`   |
 
 Both domains are registered at Dynadot; their zones are on Cloudflare, declared with every record
-in `packages/infra`, which also declares the seven Workers, their Custom Domains, storage and
+in Meltemi Workspace's private Terraform, which also declares the seven Workers, their Custom Domains, storage and
 secrets ([decision 0004](decisions/0004-delivery.md)). Two of them are Meltemi Diagrams' staging
 twin ([decision 0008](decisions/0008-diagrams-staging.md)), linked from nowhere: the same code as
 production's, uploaded first by Diagrams' deploy and proven there by its acceptance suite. The products' repositories upload their
@@ -103,7 +102,7 @@ events are such fetches.
    (`design-system/`, `brand/`); the site and the identity pages carry a copy of the tokens
    (`tokens.css`) whose header names the source commit.
 5. **The IDE's release path** (change `ide-releases`; the IDE's `release-con-el-push`): the IDE
-   releases with no hand on it, from a version commit on its `main`. This repository's Terraform
+   releases with no hand on it, from a version commit on its `main`. The workspace's Terraform
    declares what that path relies on and nothing else of the IDE repository: the rulesets of its
    `main` and of its `v*` tags, its `release` environment (branch `main`) with the secret
    `WEB_DISPATCH_TOKEN`, and read-only workflow permissions. Once a release is published, the
@@ -132,7 +131,7 @@ events are such fetches.
    question to Cloudflare Workers AI and keeps nothing of it.
 
 8. **Diagrams' staging twin** (change `diagrams-staging`, [decision 0008](decisions/0008-diagrams-staging.md)):
-   this repository's Terraform declares the Workers `meltemi-diagrams-staging` and
+   the workspace's Terraform declares the Workers `meltemi-diagrams-staging` and
    `meltemi-diagrams-publish-staging`, their database and bucket, staging's secrets
    in the one Store, and the Diagrams repository's `staging` environment (branch `main`) with the
    deploy token, the ids under the names production's deploy reads, `SECRETS_SUFFIX` and the

@@ -18,7 +18,6 @@ their domains and the contracts between them.
 | `packages/site`        | The static site, written by the `product-site` change                     |
 | `packages/identity`    | The identity Worker, written by the `identity-service` change             |
 | `packages/docs`        | The documentation portal, written by the `docs-portal` change             |
-| `packages/infra`       | The family's infrastructure as code (Terraform): Cloudflare and GitHub    |
 | `.github/workflows/`   | CI, deploy, release, and the infrastructure's plan, apply and drift       |
 
 ## Status
@@ -26,10 +25,11 @@ their domains and the contracts between them.
 Built and tested locally; delivered by the `delivery` change
 ([decision 0004](docs/decisions/0004-delivery.md)). The repository is
 [`askenaz-dev/meltemi-web`](https://github.com/askenaz-dev/meltemi-web). Everything that runs in
-the cloud is declared in `packages/infra` and applied by the pipelines: zones, records, Workers,
+the cloud is declared and reconciled by Terraform in the private Meltemi Workspace: zones,
+records, Workers,
 databases, the bucket, Custom Domains, secrets, deploy tokens and the GitHub repositories. Nothing
 is configured from a machine; the few values only a person can obtain are the bootstrap that
-[`packages/infra/README.md`](packages/infra/README.md) lists.
+the workspace infrastructure guide lists.
 
 ## Working here
 

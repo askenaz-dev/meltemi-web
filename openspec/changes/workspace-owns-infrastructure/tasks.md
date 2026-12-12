@@ -6,5 +6,5 @@
 
 ## 2. Retire the legacy reconciler
 
-- [ ] Remove Terraform source, tests and its original infrastructure workflows.
+- [x] Remove Terraform source, tests and its original infrastructure workflows.
 - [ ] Retire the old Web bootstrap environment after the first Workspace apply is verified.
