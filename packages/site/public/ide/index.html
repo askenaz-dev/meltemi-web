@@ -195,7 +195,7 @@
           versions. Phase 1 (daemon, terminal surface, spec engine) is complete;
           the desktop client is in active development.
         </div>
-        <p>What does not exist yet, stated plainly:</p>
+        <p>Where each part stands, stated plainly.</p>
         <div class="tableWrap">
           <table>
             <caption class="pill">Capability status</caption>
@@ -207,6 +207,7 @@
               </tr>
             </thead>
             <tbody>
+              <!-- ide-capabilities -->
               <tr>
                 <td>Daemon, terminal surface, spec engine</td>
                 <td>
@@ -219,22 +220,23 @@
                 <td>
                   <span class="state pending"><span class="sym" aria-hidden="true">◔</span> In development</span>
                 </td>
-                <td>Installers ship with each release; the shell is being polished.</td>
+                <td>Installers ship with each release; Windows and macOS warn on first run until they carry platform signatures, and tool calls show only their title.</td>
               </tr>
               <tr>
                 <td>Public SDK</td>
                 <td>
                   <span class="state absent"><span class="sym" aria-hidden="true">○</span> Not yet</span>
                 </td>
-                <td>Planned for phase 2, after the contract settles.</td>
+                <td>There is no packaged SDK yet; the contract is public as JSON Schemas, and the command line is scriptable with <code>--json</code>.</td>
               </tr>
               <tr>
                 <td>Mobile companion</td>
                 <td>
-                  <span class="state absent"><span class="sym" aria-hidden="true">○</span> Not yet</span>
+                  <span class="state pending"><span class="sym" aria-hidden="true">◔</span> In development</span>
                 </td>
-                <td>Specified for phase 3; nothing is shipped.</td>
+                <td>Android, built from source and tested on an emulator; no APK is published yet.</td>
               </tr>
+              <!-- /ide-capabilities -->
             </tbody>
           </table>
         </div>

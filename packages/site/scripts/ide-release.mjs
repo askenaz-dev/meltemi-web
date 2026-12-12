@@ -20,6 +20,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { between, escape } from "./blocks.mjs";
 
 /** The IDE's repository on GitHub. */
 export const REPOSITORY = "askenaz-dev/meltemi";
@@ -45,16 +46,6 @@ const WORDS = {
 /**
  * @typedef {{ tag: string, date: string }} Release
  */
-
-/** Escapes text for HTML. */
-function escape(text) {
-  return String(text)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
-}
 
 /**
  * The release worth naming from GitHub's answer for the latest release, or `undefined` when it is
@@ -102,15 +93,7 @@ export function renderBlock(release, lang) {
  * @param {string} block
  */
 export function inject(html, block) {
-  const begin = html.indexOf(BEGIN);
-  const end = html.indexOf(END);
-  const once =
-    begin !== -1 &&
-    end > begin &&
-    html.indexOf(BEGIN, begin + 1) === -1 &&
-    html.indexOf(END, end + 1) === -1;
-  if (!once) return undefined;
-  return `${html.slice(0, begin + BEGIN.length)}\n        ${block}\n        ${html.slice(end)}`;
+  return between(html, BEGIN, END, block);
 }
 
 /**

@@ -1422,3 +1422,66 @@ describe("the family's state, as the products ship it", () => {
     ]);
   });
 });
+
+/** Verified on 2026-12-12 against IDE v0.2.46 assets, the IDE's signing and SDK specs,
+ * and the Android emulator acceptance recorded in IDE PR #26. */
+const IDE_STATE_AS_IT_IS = {
+  "ide/index.html": [
+    [
+      "Daemon, terminal surface, spec engine",
+      "Published",
+      "Releases signed by the workflow that publishes them, with per-platform archives.",
+    ],
+    [
+      "Desktop client",
+      "In development",
+      "Installers ship with each release; Windows and macOS warn on first run until they carry platform signatures, and tool calls show only their title.",
+    ],
+    [
+      "Public SDK",
+      "Not yet",
+      "There is no packaged SDK yet; the contract is public as JSON Schemas, and the command line is scriptable with --json.",
+    ],
+    [
+      "Mobile companion",
+      "In development",
+      "Android, built from source and tested on an emulator; no APK is published yet.",
+    ],
+  ],
+  "es/ide/index.html": [
+    [
+      "Daemon, superficie de terminal, motor de specs",
+      "Publicado",
+      "Releases firmadas por el workflow que las publica, con archivos por plataforma.",
+    ],
+    [
+      "Cliente de escritorio",
+      "En desarrollo",
+      "Los instaladores salen en cada release; Windows y macOS avisan en el primer arranque hasta que lleven firma de plataforma, y las llamadas a herramientas muestran solo su título.",
+    ],
+    [
+      "SDK público",
+      "Todavía no",
+      "Todavía no hay un SDK empaquetado; el contrato es público como JSON Schemas, y la línea de comandos se programa con --json.",
+    ],
+    [
+      "Compañero móvil",
+      "En desarrollo",
+      "Android, se compila desde el código y se probó en un emulador; todavía no se publica un APK.",
+    ],
+  ],
+} as const;
+
+describe("the IDE capability record", () => {
+  for (const [file, rows] of Object.entries(IDE_STATE_AS_IT_IS)) {
+    const rendered = rowsOf(read(file), "state");
+    it(`${pageUrl(file)} lists all recorded capabilities`, () => {
+      expect(rendered).toHaveLength(rows.length);
+    });
+    for (const [index, row] of rows.entries()) {
+      it(`${pageUrl(file)} reflects ${row[0]}`, () => {
+        expect(rendered[index]).toEqual([...row]);
+      });
+    }
+  }
+});

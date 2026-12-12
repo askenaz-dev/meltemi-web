@@ -109,6 +109,21 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/ide-release.mjs public
+      - name: The IDE's verified capability record
+        if: steps.current.outputs.current == 'true'
+        working-directory: source/packages/site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          dir="$(mktemp -d)"
+          if tag=$(gh release view --repo askenaz-dev/meltemi --json tagName -q .tagName) &&
+            gh release download "$tag" --repo askenaz-dev/meltemi --pattern capabilities.json --dir "$dir" &&
+            gh attestation verify "$dir/capabilities.json" --repo askenaz-dev/meltemi \
+              --signer-workflow askenaz-dev/meltemi/.github/workflows/release.yml; then
+            node scripts/ide-capabilities.mjs public "$dir/capabilities.json" "$tag"
+          else
+            echo "The IDE's capabilities could not be fetched or verified. Keeping the committed rows."
+          fi
       - name: Family site
         if: steps.current.outputs.current == 'true'
         working-directory: source/packages/site

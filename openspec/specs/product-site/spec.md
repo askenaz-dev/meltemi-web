@@ -42,3 +42,39 @@ interactive boundaries.
 - **WHEN** motion is reduced, JavaScript is unavailable, or the viewport is narrow
 - **THEN** the same transition remains visible and the existing text, links, focus indicators
   and applicable animation controls retain their behavior and readability.
+
+### Requirement: The IDE pages' capability table states what the IDE ships
+`/ide/` and `/es/ide/` SHALL carry, in their section `state`, one row per capability of the IDE,
+each with its name, its state and a note that says what ships and what is missing, as last
+verified against the IDE's repository and its latest release. The checks SHALL pin every row's
+name, state and note in both languages and SHALL fail naming the page and the row that differs.
+
+#### Scenario: The rows as verified
+- **WHEN** the checks read `/ide/` and `/es/ide/`
+- **THEN** the mobile companion is "In development" / "En desarrollo" with a note that says it is built from source, tested on an emulator and has no published APK, and the SDK is "Not yet" / "Todavía no" with a note that names the public JSON Schemas
+
+#### Scenario: A row that drifts
+- **WHEN** a row's state or note differs from the pinned record, for instance the companion back to "Not yet"
+- **THEN** `pnpm test` fails naming the page and the row
+
+### Requirement: The Diagrams page
+The English and Spanish Diagrams pages SHALL link the app, the VS Code extension and Diagrams'
+section of the documentation portal. Both pages SHALL give the npm install command, name the
+installed command and its alias, and carry the same external links.
+
+#### Scenario: The app link and CLI
+- **WHEN** the checks read `/diagrams/index.html` and `/es/diagrams/index.html`
+- **THEN** both link `https://diagrams.meltemi.dev/` and contain `npm install --global @meltemi/diagrams-cli`, `meltemi-diagrams` and `mdg`
+
+#### Scenario: Twins with different links fail
+- **WHEN** the Spanish page lacks a link the English page has
+- **THEN** `pnpm test` fails naming the link
+
+### Requirement: The home and Diagrams pages state what the products ship
+In both languages, the Diagrams pages SHALL explain that the app works without an account and
+what features signing in with GitHub or Google adds. The home and Diagrams pages SHALL show each
+feature's verified availability in their tables. The verification record SHALL give its date.
+
+#### Scenario: A state that is not the product's
+- **WHEN** a row of the home's state table or of the Diagrams page's account table differs from the recorded verification
+- **THEN** `pnpm test` fails naming the page and the row
