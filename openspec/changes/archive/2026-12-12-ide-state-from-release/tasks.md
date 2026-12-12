@@ -28,5 +28,8 @@ paints from a release needs an IDE release that carries `capabilities.json`.
   no new secret appears —
   scenarios "The capabilities are verified before they are painted", "Capabilities that are
   missing or do not verify" and "A secret command in the file"
-- [ ] 3.2 After the first IDE release that carries `capabilities.json`: a dispatched deploy paints
-  the table from it, and `/ide/` in production matches the release; noted here with the version
+- [x] 3.2 IDE v0.2.48 published the first attested `capabilities.json`. The Web deploy from
+  approved main CI verified it, rendered both languages, and deployed the site and portal.
+  Production `/ide/` and `/es/ide/` matched the four rows rendered from the downloaded file.
+  [IDE release](https://github.com/askenaz-dev/meltemi/releases/tag/v0.2.48)
+  [Production deploy](https://github.com/askenaz-dev/meltemi-web/actions/runs/49033819583)
