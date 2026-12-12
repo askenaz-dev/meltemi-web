@@ -61,7 +61,11 @@ describe("the workflows", () => {
 
   it("start from read-only permissions", () => {
     for (const name of readdirSync(DIR)) {
-      expect(read(name), name).toMatch(/^permissions:\n {2}contents: read/m);
+      if (name === "infrastructure-lease.yml") {
+        expect(read(name)).toMatch(/^permissions: \{\}$/m);
+      } else {
+        expect(read(name), name).toMatch(/^permissions:\n {2}contents: read/m);
+      }
     }
   });
 });
