@@ -57,22 +57,6 @@ file or to a folder with an `index.html`.
 - **WHEN** a page links `/ide/methods/`
 - **THEN** `pnpm test` fails naming the page and the link
 
-### Requirement: The Diagrams page
-`/diagrams/` and `/es/diagrams/` SHALL describe Meltemi Diagrams and carry "Open the app" to
-`https://diagrams.meltemi.dev/`, the install command `npm install --global @meltemi/diagrams-cli`
-(the npm package; `meltemi-diagrams`, alias `mdg`, is the command it installs), the VS Code
-extension, the repository's documentation, and a paragraph stating that the app needs no
-account and what signing in with GitHub or Google adds; the twins SHALL carry the same set of
-external links.
-
-#### Scenario: The app link
-- **WHEN** the checks read `/diagrams/index.html` and `/es/diagrams/index.html`
-- **THEN** both link `https://diagrams.meltemi.dev/` and contain `npm install --global @meltemi/diagrams-cli`
-
-#### Scenario: Twins with different links fail
-- **WHEN** the Spanish page lacks a link the English page has
-- **THEN** `pnpm test` fails naming the link
-
 ### Requirement: Privacy notice and terms
 `/privacy/` and `/terms/` SHALL exist in both languages. The notice SHALL state that the site
 sets no cookie and runs no analytics, list what the identity service holds (users, identities,
