@@ -45,6 +45,7 @@ describe("the workflows", () => {
       "infra-apply.yml",
       "infra-drift.yml",
       "infra-plan.yml",
+      "infrastructure-lease.yml",
       "registrar.yml",
       "release.yml",
     ]);
@@ -60,7 +61,11 @@ describe("the workflows", () => {
 
   it("start from read-only permissions", () => {
     for (const name of readdirSync(DIR)) {
-      expect(read(name), name).toMatch(/^permissions:\n {2}contents: read/m);
+      if (name === "infrastructure-lease.yml") {
+        expect(read(name)).toMatch(/^permissions: \{\}$/m);
+      } else {
+        expect(read(name), name).toMatch(/^permissions:\n {2}contents: read/m);
+      }
     }
   });
 });
@@ -195,7 +200,7 @@ describe("deploy.yml", () => {
 
 describe("approved delivery workflows", () => {
   it("holds one retained production queue across Wrangler deploy and Terraform plan/apply", () => {
-    for (const name of ["deploy.yml", "infra-apply.yml"]) {
+    for (const name of ["deploy.yml", "infra-apply.yml", "infrastructure-lease.yml"]) {
       expect(read(name), name).toMatch(
         /^concurrency:\n(?: {2}#[^\n]*\n)* {2}group: production-reconciliation\n {2}cancel-in-progress: false\n {2}queue: max$/m,
       );

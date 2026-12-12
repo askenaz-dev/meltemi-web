@@ -3,7 +3,7 @@
 //
 //   release  each product's latest published GitHub release (its `main` when it has none), read
 //            from the release's archive; this repository's own docs from the checkout being built.
-//   local    the sibling checkouts beside this repository (C:\meltemi\diagrams, C:\meltemi\ide).
+//   local    the sibling checkouts beside this repository (C:\meltemi\repositories\diagrams, C:\meltemi\repositories\ide).
 //   fixture  test/fixtures/, which `pnpm test` and CI build: no network.
 
 import { execFileSync } from "node:child_process";

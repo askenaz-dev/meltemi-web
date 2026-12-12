@@ -11,7 +11,7 @@ whose code serves `POST /api/ask` and `GET /api/ask/status`. Written by the Open
 ## Build
 
 ```bash
-pnpm docs:build                                          # local where C:\meltemi\{diagrams,ide} exist, fixture elsewhere
+pnpm docs:build                                          # local where C:\meltemi\repositories\{diagrams,ide} exist, fixture elsewhere
 pnpm --filter @meltemi/docs build --from release         # the products' latest GitHub releases (the deploy)
 pnpm --filter @meltemi/docs build --from local --siblings C:\meltemi   # from a worktree that is not beside them
 pnpm docs:dev                                            # build with the offline embedder, then wrangler dev on :8790
