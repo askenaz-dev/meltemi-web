@@ -1,0 +1,23 @@
+name: Infrastructure production lease
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: production-reconciliation
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  lease:
+    if: github.ref == 'refs/heads/main'
+    name: Hold the production queue
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      # The workspace releases this run after Terraform exits. This limit also releases
+      # the queue after a workspace runner failure. Workspace stops well before it.
+      - name: Hold the lease for up to 40 minutes
+        run: sleep 2400
