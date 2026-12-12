@@ -1,12 +1,11 @@
 ## MODIFIED Requirements
 
 ### Requirement: The IDE pages' capability table states what the IDE ships
-`/ide/` and `/es/ide/` SHALL carry, in their section `state` and between
-`<!-- ide-capabilities -->` and `<!-- /ide-capabilities -->`, one row per capability of the IDE
-with its name, state and note. The committed rows SHALL be pinned by the checks. At deploy time
-`packages/site/scripts/ide-capabilities.mjs` SHALL replace them with the rows of a verified
-`capabilities.json` whose version is the latest release's, escaping every value, and SHALL keep
-the committed rows when the file cannot be used.
+Both IDE pages SHALL show a capability table with the pinned names, states and
+notes between the capability markers. Before deploying, the renderer SHALL
+replace both tables from the verified `capabilities.json` for the latest IDE
+release, escaping each value. If the record cannot be used, the committed rows
+SHALL stay.
 
 #### Scenario: The rows as verified
 - **WHEN** the checks read `/ide/` and `/es/ide/`
