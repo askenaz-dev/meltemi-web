@@ -134,6 +134,18 @@ describe("deploy.yml", () => {
     expect(text).toMatch(/workflow_dispatch:/);
   });
 
+  it("verifies the IDE capability file before rendering or deploying the site", () => {
+    const start = at(text, "- name: The IDE's verified capability record");
+    const end = at(text, "- name: Family site");
+    expect(start).toBeLessThan(end);
+    const step = text.slice(start, end);
+    expect(step).toContain("--pattern capabilities.json");
+    expect(step).toMatch(
+      /if .*[\s\S]+gh attestation verify[\s\S]+--signer-workflow askenaz-dev\/meltemi\/\.github\/workflows\/release\.yml; then\s+node scripts\/ide-capabilities\.mjs public/,
+    );
+    expect(secretsOf(step)).toEqual([]);
+  });
+
   it("deploys the documentation portal after the site, in production, from the same approved source", () => {
     const job = text.slice(at(text, "\n  docs:"));
     expect(job).toContain("needs: [source, deploy]");

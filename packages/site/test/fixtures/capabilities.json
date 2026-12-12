@@ -1,0 +1,91 @@
+{
+  "version": "0.2.47",
+  "capabilities": [
+    {
+      "id": "core",
+      "state": "published",
+      "name": {
+        "en": "Daemon, terminal surface, spec engine",
+        "es": "Daemon, superficie de terminal, motor de specs"
+      },
+      "note": {
+        "en": "Releases signed by the workflow that publishes them, with per-platform archives.",
+        "es": "Releases firmadas por el workflow que las publica, con archivos por plataforma."
+      },
+      "assets": [
+        {
+          "name": "meltemi-Windows.zip",
+          "platformSigned": false
+        },
+        {
+          "name": "meltemi-macOS.tar.gz",
+          "platformSigned": false
+        },
+        {
+          "name": "meltemi-Linux.tar.gz",
+          "platformSigned": false
+        },
+        {
+          "name": "install.sh",
+          "platformSigned": false
+        },
+        {
+          "name": "install.ps1",
+          "platformSigned": false
+        }
+      ]
+    },
+    {
+      "id": "desktop",
+      "state": "in-development",
+      "name": {
+        "en": "Desktop client",
+        "es": "Cliente de escritorio"
+      },
+      "note": {
+        "en": "Installers ship with each release; Windows and macOS warn on first run until they carry platform signatures, and tool calls show only their title.",
+        "es": "Los instaladores salen en cada release; Windows y macOS avisan en el primer arranque hasta que lleven firma de plataforma, y las llamadas a herramientas muestran solo su título."
+      },
+      "assets": [
+        {
+          "name": "meltemi-desktop-Windows.msi",
+          "platformSigned": false
+        },
+        {
+          "name": "meltemi-desktop-macOS.dmg",
+          "platformSigned": false
+        },
+        {
+          "name": "meltemi-desktop-Linux.deb",
+          "platformSigned": false
+        }
+      ]
+    },
+    {
+      "id": "sdk",
+      "state": "not-yet",
+      "name": {
+        "en": "Public SDK",
+        "es": "SDK público"
+      },
+      "note": {
+        "en": "There is no packaged SDK yet; the contract is public as JSON Schemas, and the command line is scriptable with --json.",
+        "es": "Todavía no hay un SDK empaquetado; el contrato es público como JSON Schemas, y la línea de comandos se programa con --json."
+      },
+      "assets": []
+    },
+    {
+      "id": "mobile",
+      "state": "in-development",
+      "name": {
+        "en": "Mobile companion",
+        "es": "Compañero móvil"
+      },
+      "note": {
+        "en": "Android, built from source and tested on an emulator; no APK is published yet.",
+        "es": "Android, se compila desde el código y se probó en un emulador; todavía no se publica un APK."
+      },
+      "assets": []
+    }
+  ]
+}

@@ -196,7 +196,7 @@
           versiones menores. La fase 1 (daemon, superficie de terminal, motor de
           specs) está completa; el cliente de escritorio está en desarrollo activo.
         </div>
-        <p>Lo que aún no existe, dicho de frente:</p>
+        <p>Dónde está cada parte, dicho sin rodeos.</p>
         <div class="tableWrap">
           <table>
             <caption class="pill">Estado por capacidad</caption>
@@ -208,6 +208,7 @@
               </tr>
             </thead>
             <tbody>
+              <!-- ide-capabilities -->
               <tr>
                 <td>Daemon, superficie de terminal, motor de specs</td>
                 <td>
@@ -220,22 +221,23 @@
                 <td>
                   <span class="state pending"><span class="sym" aria-hidden="true">◔</span> En desarrollo</span>
                 </td>
-                <td>Los instaladores salen en cada release; el shell se está puliendo.</td>
+                <td>Los instaladores salen en cada release; Windows y macOS avisan en el primer arranque hasta que lleven firma de plataforma, y las llamadas a herramientas muestran solo su título.</td>
               </tr>
               <tr>
                 <td>SDK público</td>
                 <td>
                   <span class="state absent"><span class="sym" aria-hidden="true">○</span> Todavía no</span>
                 </td>
-                <td>Planeado para la fase 2, cuando el contrato se asiente.</td>
+                <td>Todavía no hay un SDK empaquetado; el contrato es público como JSON Schemas, y la línea de comandos se programa con <code>--json</code>.</td>
               </tr>
               <tr>
                 <td>Compañero móvil</td>
                 <td>
-                  <span class="state absent"><span class="sym" aria-hidden="true">○</span> Todavía no</span>
+                  <span class="state pending"><span class="sym" aria-hidden="true">◔</span> En desarrollo</span>
                 </td>
-                <td>Especificado para la fase 3; no se publica nada.</td>
+                <td>Android, se compila desde el código y se probó en un emulador; todavía no se publica un APK.</td>
               </tr>
+              <!-- /ide-capabilities -->
             </tbody>
           </table>
         </div>
