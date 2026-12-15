@@ -2,6 +2,7 @@
 // from the bindings and hands every request to the plain functions of `handler.ts`. Nothing of
 // the logic lives here.
 
+export { NativeRelay } from "./native-relay.js";
 import { identity, scheduled } from "./handler.js";
 import type { SigningKeys } from "./jwt.js";
 import { resolveSecrets } from "./secrets.js";

@@ -43,6 +43,34 @@ const EXPECTED: Record<string, readonly Column[]> = {
     ["label", "TEXT", true, 0],
     ["revoked_at", "TEXT", false, 0],
   ],
+  native_attempts: [
+    ["id", "TEXT", true, 1],
+    ["user_code", "TEXT", true, 0],
+    ["challenge", "TEXT", true, 0],
+    ["device_name", "TEXT", true, 0],
+    ["expires_at", "INTEGER", true, 0],
+    ["user_id", "TEXT", false, 0],
+    ["consumed", "INTEGER", true, 0],
+  ],
+  native_devices: [
+    ["id", "TEXT", true, 1],
+    ["attempt_id", "TEXT", true, 0],
+    ["user_id", "TEXT", true, 0],
+    ["name", "TEXT", true, 0],
+    ["token_hash", "TEXT", true, 0],
+    ["expires_at", "INTEGER", true, 0],
+  ],
+  native_hosts: [
+    ["id", "TEXT", true, 1],
+    ["device_id", "TEXT", true, 0],
+  ],
+  native_relay_tickets: [
+    ["digest", "TEXT", true, 1],
+    ["host_id", "TEXT", true, 0],
+    ["device_id", "TEXT", true, 0],
+    ["role", "TEXT", true, 0],
+    ["expires_at", "INTEGER", true, 0],
+  ],
   outbox: [
     ["id", "TEXT", true, 1],
     ["product", "TEXT", true, 0],
@@ -79,11 +107,15 @@ describe.skipIf(!sqliteAvailable)("the migrations", () => {
     });
   });
 
-  it("create exactly the account tables and the documentation AI setting", () => {
+  it("create the account, native device and documentation settings tables", () => {
     const db = openDatabase();
     expect(tablesOf(db)).toEqual([
       "docs_ai_settings",
       "identities",
+      "native_attempts",
+      "native_devices",
+      "native_hosts",
+      "native_relay_tickets",
       "outbox",
       "sessions",
       "user_preferences",
@@ -124,6 +156,10 @@ describe.skipIf(!sqliteAvailable)("the migrations", () => {
     expect(strict.sort()).toEqual([
       ["docs_ai_settings", 1],
       ["identities", 1],
+      ["native_attempts", 1],
+      ["native_devices", 1],
+      ["native_hosts", 1],
+      ["native_relay_tickets", 1],
       ["outbox", 1],
       ["sessions", 1],
       ["user_preferences", 1],
@@ -143,7 +179,7 @@ describe.skipIf(!sqliteAvailable)("the migrations", () => {
     db.close();
   });
 
-  it("make exactly the indexes on user, verified email, session user and due events", () => {
+  it("make the indexes for users, sessions, native devices and due events", () => {
     const db = openDatabase();
     const indexes = db.raw
       .prepare(
@@ -161,6 +197,31 @@ describe.skipIf(!sqliteAvailable)("the migrations", () => {
         "identities_verified_email",
         "identities",
         "CREATE INDEX identities_verified_email ON identities (lower(email)) WHERE email_verified = 1",
+      ],
+      [
+        "native_attempts_expiry",
+        "native_attempts",
+        "CREATE INDEX native_attempts_expiry ON native_attempts(expires_at)",
+      ],
+      [
+        "native_devices_expiry",
+        "native_devices",
+        "CREATE INDEX native_devices_expiry ON native_devices(expires_at)",
+      ],
+      [
+        "native_devices_user",
+        "native_devices",
+        "CREATE INDEX native_devices_user ON native_devices(user_id)",
+      ],
+      [
+        "native_hosts_device",
+        "native_hosts",
+        "CREATE INDEX native_hosts_device ON native_hosts(device_id)",
+      ],
+      [
+        "native_relay_tickets_expiry",
+        "native_relay_tickets",
+        "CREATE INDEX native_relay_tickets_expiry ON native_relay_tickets(expires_at)",
       ],
       [
         "outbox_due",
@@ -193,7 +254,7 @@ describe.skipIf(!sqliteAvailable)("the migrations", () => {
     expect(names).toHaveLength(Object.values(EXPECTED).flat().length);
     const forbidden =
       /token|secret|credential|password|jwt|cookie|header|agent|\bua\b|_ua\b|browser|\bip\b|_ip\b|address|request|referer|referrer|log\b|analytics|refresh|access/i;
-    for (const name of names) {
+    for (const name of names.filter((entry) => entry !== "native_devices.token_hash")) {
       // `outbox.body` is the event, `{ id, type, sub, at }`; `sessions.label` is a coarse label.
       expect(name, `${name} should not be able to hold such data`).not.toMatch(forbidden);
     }

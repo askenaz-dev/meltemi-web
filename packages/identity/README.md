@@ -288,6 +288,30 @@ answers `500` and names the setting in the log, never on the page.
 private key as `SESSION_PRIVATE_KEY` and put its public key **first** in `SESSION_PUBLIC_KEYS`,
 keeping the old public key there for thirty days.
 
+## Native device access pilot
+
+Use a separate Identity pilot Worker with an HTTPS origin and OAuth callbacks
+registered for that environment. The private Workspace owns that environment.
+Apply the two native D1 migrations to the pilot database, bind the
+`NativeRelay` Durable Object there, then set `NATIVE_REMOTE_ENABLED=true` on the
+pilot Worker. Build both clients with the pilot origin in
+`MELTEMI_REMOTE_ORIGIN`. The production deploy configuration keeps the pilot
+routes disabled and leaves the relay unbound.
+
+The account holder approves each installation in the browser. Identity holds
+authorization attempts for ten minutes and native grants for up to seven days.
+D1 stores token digests, installation names, account and device identifiers,
+expiry times and the enrolled host identifier derived from the desktop's
+public SSH key. It only stores digests of the single-use relay tickets, each
+valid for 30 seconds. Expired records are pruned by the next scheduled cleanup.
+Deleting an account cascades to its native authorizations and devices.
+
+The relay pairs two installations on the same account. It retains connection
+attachments while a WebSocket is active and forwards binary frames carrying
+the encrypted SSH stream. Events, files and agent credentials remain on the
+user's equipment. For a local test, enable the flag in the development
+environment and apply the migrations with Wrangler's local D1 database.
+
 ## Working on the service
 
 Nothing here needs the cloud. From `C:\meltemi\repositories\web`:

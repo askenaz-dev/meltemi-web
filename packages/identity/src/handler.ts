@@ -20,6 +20,14 @@ import {
 } from "./routes/api-account.js";
 import { cssRoute, jwksRoute } from "./routes/assets.js";
 import { callbackRoute } from "./routes/callback.js";
+import {
+  nativeAccount,
+  nativeApprove,
+  nativeCleanup,
+  nativeExchange,
+  nativeStart,
+} from "./routes/native.js";
+import { connectNativeRelay, issueRelayTicket, nativeHost } from "./routes/native-hosts.js";
 import { loginRoute } from "./routes/login.js";
 import { docsAiAdmin, docsAiPost, docsAiStatus } from "./routes/docs-ai.js";
 import { navigation } from "./routes/navigation.js";
@@ -38,7 +46,7 @@ import { sessionCheck } from "./routes/sessions.js";
 import type { Deps } from "./types.js";
 
 interface RouteEntry {
-  readonly method: "GET" | "POST";
+  readonly method: "GET" | "POST" | "DELETE";
   readonly path: RegExp;
   readonly params?: readonly string[];
   readonly route: Route;
@@ -46,6 +54,31 @@ interface RouteEntry {
 
 const ROUTES: readonly RouteEntry[] = [
   { method: "GET", path: /^\/$/, route: rootRoute },
+  { method: "POST", path: /^\/api\/native\/hosts\/([^/]+)$/, params: ["host"], route: nativeHost },
+  {
+    method: "DELETE",
+    path: /^\/api\/native\/hosts\/([^/]+)$/,
+    params: ["host"],
+    route: nativeHost,
+  },
+  {
+    method: "POST",
+    path: /^\/api\/native\/relay\/([^/]+)\/(host|phone)$/,
+    params: ["host", "role"],
+    route: issueRelayTicket,
+  },
+  {
+    method: "GET",
+    path: /^\/api\/native\/relay\/([^/]+)\/(host|phone)$/,
+    params: ["host", "role"],
+    route: connectNativeRelay,
+  },
+  { method: "POST", path: /^\/api\/native\/start$/, route: nativeStart },
+  { method: "POST", path: /^\/api\/native\/exchange$/, route: nativeExchange },
+  { method: "GET", path: /^\/api\/native\/account$/, route: nativeAccount },
+  { method: "DELETE", path: /^\/api\/native\/account$/, route: nativeAccount },
+  { method: "GET", path: /^\/native\/approve$/, route: nativeApprove },
+  { method: "POST", path: /^\/native\/approve$/, route: nativeApprove },
   { method: "GET", path: /^\/login$/, route: loginRoute },
   {
     method: "GET",
@@ -129,6 +162,7 @@ function plain(status: number, text: string): Response {
 }
 
 function hardened(response: Response): Response {
+  if (response.status === 101) return response;
   if (!response.headers.has("X-Content-Type-Options")) {
     // A redirect's headers are immutable in some runtimes: copy before adding one.
     const copy = new Response(response.body, response);
@@ -154,7 +188,11 @@ export async function identity(request: Request, env: Env, deps: Deps): Promise<
   const url = new URL(request.url);
   const lang = resolveLang(url, request.headers.get("Accept-Language"));
   const base = { request, url, env, deps, config, lang };
-  const found = match(request.method, url.pathname);
+  const native = url.pathname.startsWith("/api/native/") || url.pathname.startsWith("/native/");
+  const found =
+    native && env.NATIVE_REMOTE_ENABLED !== "true"
+      ? undefined
+      : match(request.method, url.pathname);
   // The API answers in JSON, a path or a method it does not know (`OPTIONS` among them) too.
   const api = isApiPath(url.pathname);
   try {
@@ -198,6 +236,7 @@ const SESSION_RETENTION_MS = 7 * 24 * 60 * 60 * 1000;
 export async function scheduled(env: Env, deps: Deps): Promise<void> {
   const config = readConfig(env);
   await deliverDueEvents(env, config, deps);
+  await nativeCleanup({ env, deps });
   await deps.store.deleteSessionsBefore(
     new Date(deps.now().getTime() - SESSION_RETENTION_MS).toISOString(),
   );
