@@ -290,11 +290,13 @@ keeping the old public key there for thirty days.
 
 ## Native device access pilot
 
-The native routes are enabled by `NATIVE_REMOTE_ENABLED=true` on the pilot
-Worker. Apply the two native D1 migrations and bind the `NativeRelay` Durable
-Object before setting the flag. Use an HTTPS Identity origin with registered
-OAuth callbacks for the pilot. Build both clients with that Identity origin
-in `MELTEMI_REMOTE_ORIGIN` if it differs from `https://id.meltemi.dev`.
+Use a separate Identity pilot Worker with an HTTPS origin and OAuth callbacks
+registered for that environment. The private Workspace owns that environment.
+Apply the two native D1 migrations to the pilot database, bind the
+`NativeRelay` Durable Object there, then set `NATIVE_REMOTE_ENABLED=true` on the
+pilot Worker. Build both clients with the pilot origin in
+`MELTEMI_REMOTE_ORIGIN`. The production deploy configuration keeps the pilot
+routes disabled and leaves the relay unbound.
 
 The account holder approves each installation in the browser. Identity holds
 authorization attempts for ten minutes and native grants for up to seven days.

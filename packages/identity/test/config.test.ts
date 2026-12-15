@@ -455,6 +455,8 @@ describe("wrangler.jsonc", () => {
   });
 
   it("has no address but the Custom Domain Terraform attaches: no route, no workers.dev, no previews", () => {
+    expect(wrangler).not.toHaveProperty("durable_objects");
+    expect(vars).not.toHaveProperty("NATIVE_REMOTE_ENABLED");
     expect(wrangler).not.toHaveProperty("routes");
     expect(wrangler).not.toHaveProperty("route");
     expect(wrangler["workers_dev"]).toBe(false);
