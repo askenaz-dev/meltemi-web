@@ -20,6 +20,7 @@ import { SITE, buildSite } from "./build.js";
 /** The pages whose hero moves, and the state each one draws. */
 const MOVING: Readonly<Record<string, string>> = {
   "/": "home",
+  "/forge/": "home",
   "/ide/": "ide",
   "/ide/method/": "ide",
   "/ide/agents/": "ide",
@@ -652,7 +653,57 @@ const withoutScript: Check = async (browser, origin) => {
   return failures;
 };
 
+const tour: Check = async (browser, origin) => {
+  const failures: string[] = [];
+  for (const url of ["/", "/es/"]) {
+    const watched = await open(browser, origin, url, { reducedMotion: true });
+    const { page } = watched;
+    const video = page.locator("video");
+    if (await video.evaluate((element: HTMLVideoElement) => element.readyState !== 0)) {
+      failures.push(`${url}: the film loaded before playback`);
+    }
+    await page.locator("#show-diagrams").focus();
+    for (const product of ["forge", "ide"]) {
+      await page.keyboard.press("ArrowRight");
+      if (!(await page.locator(`#step-${product}`).isVisible())) {
+        failures.push(`${url}: the keyboard did not select ${product}`);
+      }
+    }
+    await page.locator("[data-watch]").click();
+    await page.waitForFunction(
+      () => {
+        const film = document.querySelector("video")!;
+        return film.currentTime > 0 && film.seekable.length > 0 && film.seekable.end(0) >= 18;
+      },
+      null,
+      {
+        timeout: 10000,
+      },
+    );
+    await video.evaluate((element: HTMLVideoElement) => {
+      element.currentTime = 18;
+    });
+    await page.waitForFunction(
+      () => {
+        const film = document.querySelector("video")!;
+        return !film.seeking && film.currentTime >= 18;
+      },
+      null,
+      { timeout: 10000 },
+    );
+    const played = await video.evaluate((element: HTMLVideoElement) => {
+      element.pause();
+      return element.paused && element.videoWidth > 0 && element.duration === 40;
+    });
+    if (!played) failures.push(`${url}: the film did not play, seek and pause`);
+    failures.push(...watched.problems.map((p) => `${url}: ${p}`));
+    await watched.context.close();
+  }
+  return failures;
+};
+
 const CHECKS: readonly [string, Check][] = [
+  ["the walkthrough responds to the keyboard and the film plays on demand", tour],
   ["every page is quiet: no error, no policy violation, nothing beyond localhost", quiet],
   [
     "every moving hero draws its sea and its wind, the brand's mark on its wave, with no layout shift",

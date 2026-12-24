@@ -1,13 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Meltemi — agentic development and diagrams as code</title>
+    <title>Meltemi — Diagrams, Forge and IDE for working with agents</title>
     <meta
       name="description"
-      content="Meltemi is one brand with two open-source products: Meltemi IDE, a control plane for the coding agents you already use, and Meltemi Diagrams, diagrams written as code."
+      content="Design diagrams with Diagrams, install team profiles with Forge and direct agent sessions with Meltemi IDE. See all three tools in action."
     />
     <link rel="alternate" hreflang="en" href="/" />
     <link rel="alternate" hreflang="es" href="/es/" />
@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="/tokens.css" />
     <link rel="stylesheet" href="/site.css" />
   </head>
-  <body data-sea="home">
+  <body data-sea="home" class="family">
     <canvas class="wind" aria-hidden="true"></canvas>
     <header class="top">
       <div class="wrap">
@@ -28,6 +28,7 @@
           <a href="/" aria-current="page">Home</a>
           <a href="/ide/">IDE</a>
           <a href="/diagrams/">Diagrams</a>
+          <a href="/forge/">Forge</a>
           <a href="https://docs.meltemi.dev/">Docs</a>
           <a class="lang" href="/es/" hreflang="es" lang="es">Español</a>
         </nav>
@@ -60,176 +61,344 @@
         </div>
       </div>
       <div class="wrap">
-        <h1>Meltemi: two open-source tools, one family</h1>
-        <p class="motto">One steers coding agents. The other draws diagrams as code.</p>
-        <p>
-          Meltemi IDE is a control plane for the coding agents you already use. Meltemi Diagrams
-          turns text files into diagrams you can adjust on a canvas and export. They are separate
-          programs, released separately: you can use one without the other.
-        </p>
+        <div class="intro">
+          <h1>From a diagram to an agent session.</h1>
+          <p>
+            Draw a flow, set your team’s rules and direct your agents’ work. Use Meltemi’s three
+            tools together or on their own.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="#video" data-watch
+              ><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                <path fill="currentColor" d="M5 3v14l12-7z" /></svg
+              >Watch video <span>0:40</span></a
+            >
+            <a class="btn" href="#products">Explore tools</a>
+          </div>
+        </div>
+        <fieldset class="walkthrough" aria-label="Walk through an onboarding example">
+          <input
+            type="radio"
+            name="product"
+            id="show-diagrams"
+            aria-controls="step-diagrams"
+            checked
+          />
+          <label for="show-diagrams"><img src="/media/diagrams.svg" alt="" />Diagrams</label>
+          <input type="radio" name="product" id="show-forge" aria-controls="step-forge" />
+          <label for="show-forge"
+            ><picture>
+              <source srcset="/media/forge-dark.svg" media="(prefers-color-scheme: dark)" />
+              <img src="/media/forge-light.svg" alt="" /> </picture
+            >Forge</label
+          >
+          <input type="radio" name="product" id="show-ide" aria-controls="step-ide" />
+          <label for="show-ide"><img src="/media/meltemi-mark-gradient.svg" alt="" />IDE</label>
+
+          <div class="step" id="step-diagrams">
+            <div class="sample">
+              <code>onboarding.meltemi</code>
+              <code class="source">invite <b>-&gt;</b> signIn</code>
+              <div class="flow">
+                <span>Send invitation</span
+                ><svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 20 20"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    d="M3 10h14m-6-6 6 6-6 6"
+                  /></svg
+                ><span>Sign in</span>
+              </div>
+            </div>
+            <p>Write a .meltemi file and edit the drawing on the canvas.</p>
+          </div>
+          <div class="step" id="step-forge">
+            <div class="sample">
+              <code><b>$</b> meltemi-forge init --profile editorial</code>
+              <div class="profile">
+                <span>Rule <code>editorial-style</code></span>
+                <span>On start <code>glossary-check</code></span>
+              </div>
+            </div>
+            <p>
+              The editorial profile adds a style rule and checks the glossary when the session
+              starts.
+            </p>
+          </div>
+          <div class="step" id="step-ide">
+            <div class="sample">
+              <code>Claude Code <b>·</b> editorial</code>
+              <span>Session result</span>
+              <div class="flow">
+                <span>Send invitation</span
+                ><svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 20 20"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    d="M3 10h14m-6-6 6 6-6 6"
+                  /></svg
+                ><span>Activate account</span
+                ><svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 20 20"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    d="M3 10h14m-6-6 6 6-6 6"
+                  /></svg
+                ><span>Sign in</span>
+              </div>
+            </div>
+            <p>Ask Claude Code to add account activation and review the session result.</p>
+          </div>
+        </fieldset>
       </div>
       <button class="sea-pause" type="button" aria-pressed="false" hidden aria-label="Pause animation" title="Pause animation" data-label-pause="Pause animation" data-label-play="Play animation"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="sea-pause-glyph" d="M4 3h3v10H4zM9 3h3v10H9z" /></svg></button>
     </div>
 
     <main class="wrap">
       <section aria-labelledby="products" data-reveal>
-        <h2 id="products">Two products</h2>
-        <div class="grid">
-          <div class="card">
-            <h3>Meltemi IDE</h3>
+        <h2 id="products">Meltemi tools</h2>
+        <div class="tools">
+          <article class="tool">
+            <h3>
+              <a href="/diagrams/"
+                ><img src="/media/diagrams.svg" alt="" />Meltemi Diagrams<svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 20 20"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    d="M3 10h14m-6-6 6 6-6 6"
+                  /></svg
+              ></a>
+            </h3>
+            <strong>Diagrams as code</strong>
             <p>
-              <span class="pill">Apache-2.0</span>
-              <span class="pill">Windows, macOS, Linux</span>
-              <span class="pill">Before 1.0</span>
+              Create and animate diagrams in the browser, VS Code or the terminal. Canvas edits
+              update the same text file.
             </p>
+            <a href="https://diagrams.meltemi.dev/">Open the app</a>
+          </article>
+          <article class="tool">
+            <h3>
+              <a href="/forge/"
+                ><picture>
+                  <source srcset="/media/forge-dark.svg" media="(prefers-color-scheme: dark)" />
+                  <img src="/media/forge-light.svg" alt="" /> </picture
+                >Meltemi Forge<svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 20 20"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    d="M3 10h14m-6-6 6 6-6 6"
+                  /></svg
+              ></a>
+            </h3>
+            <strong>Agent profiles</strong>
             <p>
-              The spec-driven control plane for agentic development. It orchestrates the coding
-              agents you already use, through open standards, under a discipline where no line of
-              code is written without a reviewed specification.
+              Install your team’s skills, rules and hooks in Claude Code. Use the profile from the
+              terminal or the IDE.
             </p>
+            <a href="/forge/#install">Install Forge</a>
+          </article>
+          <article class="tool">
+            <h3>
+              <a href="/ide/"
+                ><img src="/media/meltemi-mark-gradient.svg" alt="" />Meltemi IDE<svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 20 20"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    d="M3 10h14m-6-6 6 6-6 6"
+                  /></svg
+              ></a>
+            </h3>
+            <strong>Development sessions</strong>
             <p>
-              A desktop application and a terminal application. No accounts, no cloud service, no
-              telemetry: you bring your own agent, key and model.
+              Direct agents from the desktop or terminal. Review permissions, inspect the session
+              history and return to a restore point.
             </p>
-            <div class="actions">
-              <a class="btn primary" href="/ide/">Open the IDE page</a>
-            </div>
-          </div>
-          <div class="card">
-            <h3>Meltemi Diagrams</h3>
-            <p>
-              <span class="pill">MIT</span>
-              <span class="pill">Command line, VS Code, browser</span>
-              <span class="pill">No account needed</span>
-            </p>
-            <p>
-              Diagrams written as code. You write <code>.meltemi</code> text files and the editor
-              draws them beside the code. Every move, resize or label change on the canvas becomes
-              a small edit of the same text, so a diagram is reviewed and versioned like the rest
-              of your work.
-            </p>
-            <p>
-              Flow, sequence, C4 and free compositions, exported to SVG, PNG, PDF, an offline HTML
-              player, MP4, WebM and GIF. The app in the browser works without an account.
-            </p>
-            <div class="actions">
-              <a class="btn primary" href="/diagrams/">Open Meltemi Diagrams</a>
-              <a class="btn" href="https://diagrams.meltemi.dev/">Open the app</a>
-            </div>
-          </div>
+            <a href="/ide/downloads/">Download the IDE</a>
+          </article>
         </div>
       </section>
-
-      <section aria-labelledby="share" data-reveal>
-        <h2 id="share">What the two share</h2>
-        <div class="grid">
-          <div class="card">
-            <h3>One brand</h3>
-            <p>
-              Both carry the Meltemi mark and name, and Diagrams exports carry the family mark by
-              default. This site wears the design tokens of the IDE's desktop client.
-            </p>
-          </div>
-          <div class="card">
-            <h3>Open source</h3>
-            <p>
-              Meltemi IDE is Apache-2.0. Meltemi Diagrams is MIT. The IDE's source is on
-              <a href="https://github.com/askenaz-dev/meltemi">GitHub</a>.
-            </p>
-          </div>
-          <div class="card">
-            <h3>One optional account</h3>
-            <p>
-              The family's online services will share a single account. You sign in with GitHub or
-              Google, and there are no passwords. Meltemi IDE never asks for one, and Meltemi
-              Diagrams works without one. What the account holds is written on the
-              <a href="/privacy/">privacy page</a>.
-            </p>
-          </div>
+      <section aria-labelledby="video" class="film">
+        <div>
+          <h2 id="video">A missing step</h2>
+          <p>
+            What happens between the invitation and sign-in? Follow a change to an account
+            onboarding diagram from the original file to the saved revision.
+          </p>
+          <details>
+            <summary>Read the walkthrough</summary>
+            <ol>
+              <li>
+                Diagrams turns onboarding.meltemi into a two-step flow: send the invitation and sign
+                in.
+              </li>
+              <li>
+                In Forge, the editorial profile applies a style rule and checks the project
+                glossary.
+              </li>
+              <li>
+                In the IDE, choose Claude Code and the editorial profile. Ask it to add account
+                activation and validate the diagram.
+              </li>
+              <li>
+                A second session changes the label to “Enable account”. Reopen the first session to
+                see its saved version with “Activate account” in the Forge panel.
+              </li>
+            </ol>
+          </details>
         </div>
+        <video
+          controls
+          playsinline
+          preload="none"
+          width="1280"
+          height="720"
+          aria-label="Watch video · Meltemi Diagrams, Forge, IDE"
+          poster="/media/tour-en.webp"
+          src="/media/tour-en.mp4"
+        >
+          <a href="/media/tour-en.mp4">Watch video</a>
+        </video>
       </section>
-
-      <section aria-labelledby="state" data-reveal>
-        <h2 id="state">Honest state of each product</h2>
-        <div class="notice">
-          <strong><span aria-hidden="true">▲</span> Different stages.</strong> Meltemi IDE is
-          before 1.0: the contract between its daemon and its clients may still change between
-          minor versions. Meltemi Diagrams works without an account; the account, sharing and
-          collaboration that sit on top of it are live, and the app still works without them.
-        </div>
-        <p>Where each part stands, stated plainly:</p>
-        <div class="tableWrap">
-          <table>
-            <caption class="pill">Status by part</caption>
-            <thead>
-              <tr>
-                <th scope="col">Product</th>
-                <th scope="col">Part</th>
-                <th scope="col">Status</th>
-                <th scope="col">Notes</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Meltemi IDE</td>
-                <td>Daemon, terminal client, spec engine</td>
-                <td>
-                  <span class="state ok"><span class="sym" aria-hidden="true">●</span> Published</span>
-                </td>
-                <td>Releases signed by the workflow that publishes them, with per-platform archives.</td>
-              </tr>
-              <tr>
-                <td>Meltemi IDE</td>
-                <td>Desktop client</td>
-                <td>
-                  <span class="state pending"><span class="sym" aria-hidden="true">◔</span> In development</span>
-                </td>
-                <td>Installers ship with each release; the shell is being polished.</td>
-              </tr>
-              <tr>
-                <td>Meltemi Diagrams</td>
-                <td>Language, command line, VS Code extension, app in the browser</td>
-                <td>
-                  <span class="state ok"><span class="sym" aria-hidden="true">●</span> Built</span>
-                </td>
-                <td>Every acceptance criterion passes on the reference machine.</td>
-              </tr>
-              <tr>
-                <td>Meltemi Diagrams</td>
-                <td>Account, projects kept between devices, sharing, live collaboration</td>
-                <td>
-                  <span class="state ok"><span class="sym" aria-hidden="true">●</span> Live</span>
-                </td>
-                <td>
-                  Sign in with GitHub or Google in the app: projects kept in your account, sharing,
-                  editing together, published catalogs, and push and pull from the command line.
-                  Everything else works without it.
-                </td>
-              </tr>
-              <tr>
-                <td>The family</td>
-                <td>Sign-in with GitHub or Google</td>
-                <td>
-                  <span class="state ok"><span class="sym" aria-hidden="true">●</span> Live</span>
-                </td>
-                <td>One account for the online services, at id.meltemi.dev. Meltemi IDE does not use it.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p>
-          Each product's own page has the details:
-          <a href="/ide/">Meltemi IDE</a> and <a href="/diagrams/">Meltemi Diagrams</a>.
-        </p>
+      <section aria-labelledby="state">
+        <details>
+          <summary id="state">Availability and releases</summary>
+          <p>
+            Use Diagrams without an account. Sign in with GitHub or Google to share projects or
+            collaborate online. The IDE runs locally. Read the
+            <a href="/privacy/">privacy notice</a>.
+          </p>
+          <div class="tableWrap">
+            <table>
+              <caption class="pill">
+                Status by part
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Product</th>
+                  <th scope="col">Part</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Meltemi IDE</td>
+                  <td>Daemon, terminal client, spec engine</td>
+                  <td>
+                    <span class="state ok"
+                      ><span class="sym" aria-hidden="true">●</span> Published</span
+                    >
+                  </td>
+                  <td>
+                    Releases signed by the workflow that publishes them, with per-platform archives.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Meltemi IDE</td>
+                  <td>Desktop client</td>
+                  <td>
+                    <span class="state pending"
+                      ><span class="sym" aria-hidden="true">◔</span> In development</span
+                    >
+                  </td>
+                  <td>Installers ship with each release; the shell is being polished.</td>
+                </tr>
+                <tr>
+                  <td>Meltemi Diagrams</td>
+                  <td>Language, command line, VS Code extension, app in the browser</td>
+                  <td>
+                    <span class="state ok"
+                      ><span class="sym" aria-hidden="true">●</span> Built</span
+                    >
+                  </td>
+                  <td>Every acceptance criterion passes on the reference machine.</td>
+                </tr>
+                <tr>
+                  <td>Meltemi Diagrams</td>
+                  <td>Account, projects kept between devices, sharing, live collaboration</td>
+                  <td>
+                    <span class="state ok"><span class="sym" aria-hidden="true">●</span> Live</span>
+                  </td>
+                  <td>
+                    Sign in with GitHub or Google in the app: projects kept in your account,
+                    sharing, editing together, published catalogs, and push and pull from the
+                    command line. Everything else works without it.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Meltemi Forge</td>
+                  <td>Profiles for Claude Code</td>
+                  <td>
+                    <span class="state ok"
+                      ><span class="sym" aria-hidden="true">●</span> Published</span
+                    >
+                  </td>
+                  <td>CLI and Windows bundle available through the private repository.</td>
+                </tr>
+                <tr>
+                  <td>The family</td>
+                  <td>Sign-in with GitHub or Google</td>
+                  <td>
+                    <span class="state ok"><span class="sym" aria-hidden="true">●</span> Live</span>
+                  </td>
+                  <td>
+                    One account for the online services, at id.meltemi.dev. Meltemi IDE does not use
+                    it.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
       </section>
     </main>
-
     <footer class="foot">
       <div class="wrap">
         <span>Meltemi — no telemetry, no tracking, no cookies.</span>
         <span>
-          <a href="/privacy/">Privacy</a> ·
-          <a href="/terms/">Terms</a> ·
+          <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> ·
           <a href="/es/" hreflang="es" lang="es">Español</a>
         </span>
       </div>
