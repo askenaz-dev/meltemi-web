@@ -1,0 +1,160 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meltemi Forge — Profiles for agents</title>
+    <meta
+      name="description"
+      content="Install team profiles for Claude Code with Meltemi Forge. Use the terminal or Meltemi IDE and keep a record of your diagram revisions."
+    />
+    <link rel="alternate" hreflang="en" href="/forge/" />
+    <link rel="alternate" hreflang="es" href="/es/forge/" />
+    <link rel="alternate" hreflang="x-default" href="/forge/" />
+    <link rel="icon" href="/media/forge-light.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/tokens.css" />
+    <link rel="stylesheet" href="/site.css" />
+  </head>
+  <body data-sea="home">
+    <canvas class="wind" aria-hidden="true"></canvas>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="/">
+          <img src="/media/meltemi-mark-gradient.svg" alt="" />
+          Meltemi
+        </a>
+        <nav aria-label="Site">
+          <a href="/">Home</a>
+          <a href="/ide/">IDE</a>
+          <a href="/diagrams/">Diagrams</a>
+          <a href="/forge/" aria-current="page">Forge</a>
+          <a href="https://docs.meltemi.dev/">Docs</a>
+          <a class="lang" href="/es/forge/" hreflang="es" lang="es">Español</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="hero sea">
+      <div class="sea-stage" aria-hidden="true">
+        <picture>
+          <source srcset="/assets/sea-home-dark.svg" media="(prefers-color-scheme: dark)" />
+          <img class="sea-still" src="/assets/sea-home-light.svg" alt="" />
+        </picture>
+        <canvas class="sea-canvas"></canvas>
+        <div class="sea-boat" aria-hidden="true"><svg viewBox="0 0 256 256" focusable="false"><use href="#sea-mark-m" /><use href="#sea-mark-hull" /></svg></div>
+        <div class="sea-boat" aria-hidden="true"><svg viewBox="0 0 256 256" focusable="false"><use href="#sea-mark-m" /><use href="#sea-mark-hull" /></svg></div>
+        <div class="sea-boat" aria-hidden="true"><svg viewBox="0 0 256 256" focusable="false"><use href="#sea-mark-m" /><use href="#sea-mark-hull" /></svg></div>
+        <div class="sea-boat" aria-hidden="true"><svg viewBox="0 0 256 256" focusable="false"><use href="#sea-mark-m" /><use href="#sea-mark-hull" /></svg></div>
+        <div class="sea-boat" aria-hidden="true"><svg viewBox="0 0 256 256" focusable="false"><use href="#sea-mark-m" /><use href="#sea-mark-hull" /></svg></div>
+        <div class="sea-mark">
+          <svg viewBox="0 0 256 256" focusable="false">
+            <defs>
+              <linearGradient id="sea-mark-gradient" x1="38" y1="222" x2="219" y2="54" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#2563EB" />
+                <stop offset="1" stop-color="#22D3EE" />
+              </linearGradient>
+            </defs>
+            <path id="sea-mark-m" class="sea-mark-m" pathLength="1" d="M43 178C43 125 57 100 78 100C99 100 109 127 109 176C109 105 132 67 158 67C185 67 199 97 196 132C194 154 185 169 172 177C189 176 205 166 217 152C224 144 230 133 234 122" fill="none" stroke="url(#sea-mark-gradient)" stroke-width="25" stroke-linecap="round" stroke-linejoin="round" />
+            <path id="sea-mark-hull" class="sea-mark-hull" d="M45 199C87 211 145 215 202 189C195 204 177 216 151 220C106 226 67 215 45 199Z" fill="url(#sea-mark-gradient)" />
+          </svg>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="product-name">
+          <picture>
+            <source srcset="/media/forge-dark.svg" media="(prefers-color-scheme: dark)" />
+            <img width="40" height="36" src="/media/forge-light.svg" alt="" />
+          </picture>
+          Meltemi Forge
+        </div>
+        <h1>Your team’s profile for Claude Code</h1>
+        <p>
+          Forge installs the skills, rules, hooks and specialist agents you choose for a project.
+          Each session records the exact profile version it used.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#install">Install Forge</a>
+          <a class="btn" href="#example">See an example</a>
+        </div>
+      </div>
+      <button class="sea-pause" type="button" aria-pressed="false" hidden aria-label="Pause animation" title="Pause animation" data-label-pause="Pause animation" data-label-play="Play animation"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="sea-pause-glyph" d="M4 3h3v10H4zM9 3h3v10H9z" /></svg></button>
+    </div>
+
+    <main class="wrap forge-guide">
+      <section aria-labelledby="install" data-reveal>
+        <h2 id="install">Install Forge</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Windows bundle</h3>
+            <p>
+              The bundle includes Forge, the IDE and the Diagrams runtime. Downloading it requires
+              access to the private Forge repository on GitHub.
+            </p>
+            <p>
+              Install Python 3.11 or later and WebView2. Make sure you can launch Claude Code from
+              your terminal. Extract the ZIP and run this command in PowerShell to open the sample
+              project.
+            </p>
+            <pre><code>.\Start-Meltemi.ps1</code></pre>
+            <a class="btn" href="https://github.com/askenaz-dev/meltemi-forge/releases/latest"
+              >Forge releases on GitHub</a
+            >
+          </div>
+          <div class="card">
+            <h3>From source</h3>
+            <p>
+              With Python 3.11 or later, Node.js 22.12 or later and Claude Code installed, run these
+              commands from your Forge checkout.
+            </p>
+            <pre><code>python -m pip install .
+npm install -g @meltemi/diagrams-cli@^1.11.40</code></pre>
+            <a href="/diagrams/">Meltemi Diagrams</a>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="profile" data-reveal>
+        <h2 id="profile">Your first profile</h2>
+        <p>
+          In your project folder, run the setup wizard. Choose the standard profile, start from
+          scratch or adapt a profile. Forge checks the local Diagrams connection.
+        </p>
+        <pre><code>meltemi-forge init</code></pre>
+        <div class="grid">
+          <div class="card">
+            <h3>In the terminal</h3>
+            <pre><code>meltemi-forge run "Review this draft"</code></pre>
+            <p>List saved sessions with <code>meltemi-forge list sessions</code>.</p>
+          </div>
+          <div class="card">
+            <h3>In Meltemi IDE</h3>
+            <p>
+              Open the same project in a Free session. Choose Claude Code and the Forge profile. If
+              the profile is missing, check that the daemon can find meltemi-forge on its PATH.
+            </p>
+            <a href="/ide/">Meltemi IDE</a>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="example" data-reveal>
+        <h2 id="example">Two sessions, one diagram</h2>
+        <p>
+          In the onboarding example, the editorial profile adds “Activate account”. A second session
+          with translation-review changes the label to “Enable account”. Reopen the first session
+          and use the Forge panel to see its original version.
+        </p>
+        <a class="btn primary" href="/#video">Watch the tour</a>
+      </section>
+    </main>
+    <footer class="foot">
+      <div class="wrap">
+        <span>Meltemi — no telemetry, no tracking, no cookies.</span>
+        <span>
+          <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> ·
+          <a href="/es/forge/" hreflang="es" lang="es">Español</a>
+        </span>
+      </div>
+    </footer>
+    <script type="module" src="/assets/site.js"></script>
+  </body>
+</html>

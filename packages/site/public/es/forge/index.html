@@ -1,0 +1,161 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meltemi Forge — Perfiles para agentes</title>
+    <meta
+      name="description"
+      content="Instala perfiles de equipo para Claude Code con Meltemi Forge. Usa la terminal o el IDE de Meltemi y conserva las versiones de tus diagramas."
+    />
+    <link rel="alternate" hreflang="en" href="/forge/" />
+    <link rel="alternate" hreflang="es" href="/es/forge/" />
+    <link rel="alternate" hreflang="x-default" href="/forge/" />
+    <link rel="icon" href="/media/forge-light.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/tokens.css" />
+    <link rel="stylesheet" href="/site.css" />
+  </head>
+  <body data-sea="home">
+    <canvas class="wind" aria-hidden="true"></canvas>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="/es/">
+          <img src="/media/meltemi-mark-gradient.svg" alt="" />
+          Meltemi
+        </a>
+        <nav aria-label="Sitio">
+          <a href="/es/">Inicio</a>
+          <a href="/es/ide/">IDE</a>
+          <a href="/es/diagrams/">Diagrams</a>
+          <a href="/es/forge/" aria-current="page">Forge</a>
+          <a href="https://docs.meltemi.dev/es/">Docs</a>
+          <a class="lang" href="/forge/" hreflang="en" lang="en">English</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="hero sea">
+      <div class="sea-stage" aria-hidden="true">
+        <picture>
+          <source srcset="/assets/sea-home-dark.svg" media="(prefers-color-scheme: dark)" />
+          <img class="sea-still" src="/assets/sea-home-light.svg" alt="" />
+        </picture>
+        <canvas class="sea-canvas"></canvas>
+        <div class="sea-boat" aria-hidden="true"><svg viewBox="0 0 256 256" focusable="false"><use href="#sea-mark-m" /><use href="#sea-mark-hull" /></svg></div>
+        <div class="sea-boat" aria-hidden="true"><svg viewBox="0 0 256 256" focusable="false"><use href="#sea-mark-m" /><use href="#sea-mark-hull" /></svg></div>
+        <div class="sea-boat" aria-hidden="true"><svg viewBox="0 0 256 256" focusable="false"><use href="#sea-mark-m" /><use href="#sea-mark-hull" /></svg></div>
+        <div class="sea-boat" aria-hidden="true"><svg viewBox="0 0 256 256" focusable="false"><use href="#sea-mark-m" /><use href="#sea-mark-hull" /></svg></div>
+        <div class="sea-boat" aria-hidden="true"><svg viewBox="0 0 256 256" focusable="false"><use href="#sea-mark-m" /><use href="#sea-mark-hull" /></svg></div>
+        <div class="sea-mark">
+          <svg viewBox="0 0 256 256" focusable="false">
+            <defs>
+              <linearGradient id="sea-mark-gradient" x1="38" y1="222" x2="219" y2="54" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#2563EB" />
+                <stop offset="1" stop-color="#22D3EE" />
+              </linearGradient>
+            </defs>
+            <path id="sea-mark-m" class="sea-mark-m" pathLength="1" d="M43 178C43 125 57 100 78 100C99 100 109 127 109 176C109 105 132 67 158 67C185 67 199 97 196 132C194 154 185 169 172 177C189 176 205 166 217 152C224 144 230 133 234 122" fill="none" stroke="url(#sea-mark-gradient)" stroke-width="25" stroke-linecap="round" stroke-linejoin="round" />
+            <path id="sea-mark-hull" class="sea-mark-hull" d="M45 199C87 211 145 215 202 189C195 204 177 216 151 220C106 226 67 215 45 199Z" fill="url(#sea-mark-gradient)" />
+          </svg>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="product-name">
+          <picture>
+            <source srcset="/media/forge-dark.svg" media="(prefers-color-scheme: dark)" />
+            <img width="40" height="36" src="/media/forge-light.svg" alt="" />
+          </picture>
+          Meltemi Forge
+        </div>
+        <h1>El perfil de tu equipo para Claude Code</h1>
+        <p>
+          Forge instala las habilidades, reglas, acciones automáticas y agentes especializados que
+          eliges para cada proyecto. Cada sesión conserva la versión exacta del perfil que usó.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#install">Instalar Forge</a>
+          <a class="btn" href="#example">Ver un ejemplo</a>
+        </div>
+      </div>
+      <button class="sea-pause" type="button" aria-pressed="false" hidden aria-label="Pausar animación" title="Pausar animación" data-label-pause="Pausar animación" data-label-play="Reanudar animación"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="sea-pause-glyph" d="M4 3h3v10H4zM9 3h3v10H9z" /></svg></button>
+    </div>
+
+    <main class="wrap forge-guide">
+      <section aria-labelledby="install" data-reveal>
+        <h2 id="install">Instalar Forge</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Paquete para Windows</h3>
+            <p>
+              El paquete incluye Forge, el IDE y el entorno de Diagrams. Para descargarlo necesitas
+              acceso al repositorio privado de Forge en GitHub.
+            </p>
+            <p>
+              Instala Python 3.11 o superior y WebView2. Comprueba que puedes ejecutar Claude Code
+              desde la terminal. Extrae el ZIP y ejecuta este comando en PowerShell para abrir el
+              proyecto de ejemplo.
+            </p>
+            <pre><code>.\Start-Meltemi.ps1</code></pre>
+            <a class="btn" href="https://github.com/askenaz-dev/meltemi-forge/releases/latest"
+              >Releases de Forge en GitHub</a
+            >
+          </div>
+          <div class="card">
+            <h3>Desde el código fuente</h3>
+            <p>
+              Desde una copia del repositorio de Forge, con Python 3.11 o superior, Node.js 22.12 o
+              superior y Claude Code instalados, ejecuta estos comandos.
+            </p>
+            <pre><code>python -m pip install .
+npm install -g @meltemi/diagrams-cli@^1.11.40</code></pre>
+            <a href="/es/diagrams/">Meltemi Diagrams</a>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="profile" data-reveal>
+        <h2 id="profile">Tu primer perfil</h2>
+        <p>
+          En la carpeta de tu proyecto, ejecuta el asistente y elige el perfil estándar, uno nuevo o
+          una variante. Forge verifica la conexión local con Diagrams.
+        </p>
+        <pre><code>meltemi-forge init</code></pre>
+        <div class="grid">
+          <div class="card">
+            <h3>Desde la terminal</h3>
+            <pre><code>meltemi-forge run "Revisa este borrador"</code></pre>
+            <p>Consulta las sesiones guardadas con <code>meltemi-forge list sessions</code>.</p>
+          </div>
+          <div class="card">
+            <h3>Con Meltemi IDE</h3>
+            <p>
+              Abre el mismo proyecto en una sesión libre. Elige Claude Code y el perfil de Forge. Si
+              el IDE no lo detecta, comprueba que el daemon pueda encontrar meltemi-forge en su
+              PATH.
+            </p>
+            <a href="/es/ide/">Meltemi IDE</a>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="example" data-reveal>
+        <h2 id="example">Dos sesiones, un diagrama</h2>
+        <p>
+          En el ejemplo de registro, el perfil editorial agrega el paso «Activar cuenta». Una
+          segunda sesión con translation-review cambia la etiqueta a «Habilitar cuenta». Vuelve a la
+          primera sesión y abre el panel de Forge para consultar su versión original.
+        </p>
+        <a class="btn primary" href="/es/#video">Ver el recorrido</a>
+      </section>
+    </main>
+    <footer class="foot">
+      <div class="wrap">
+        <span>Meltemi — sin telemetría, sin rastreo, sin cookies.</span>
+        <span>
+          <a href="/es/privacy/">Privacidad</a> · <a href="/es/terms/">Términos</a> ·
+          <a href="/forge/" hreflang="en" lang="en">English</a>
+        </span>
+      </div>
+    </footer>
+    <script type="module" src="/assets/site.js"></script>
+  </body>
+</html>

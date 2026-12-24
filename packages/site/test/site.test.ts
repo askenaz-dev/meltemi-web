@@ -45,6 +45,7 @@ const REQUIRED = [
   "/ide/agents/",
   "/ide/downloads/",
   "/diagrams/",
+  "/forge/",
   "/privacy/",
   "/terms/",
 ];
@@ -135,14 +136,40 @@ describe("the family's site in two languages", () => {
     expect(problems).toEqual([]);
   });
 
-  it("presents both products on the home page, with a link to each", () => {
-    for (const [file, ide, diagrams] of [
-      ["index.html", "/ide/", "/diagrams/"],
-      ["es/index.html", "/es/ide/", "/es/diagrams/"],
-    ] as const) {
-      const hrefs = tags(read(file)).flatMap((t) => (t.name === "a" ? [t.attrs["href"]] : []));
-      expect(hrefs, `${file} links the IDE page`).toContain(ide);
-      expect(hrefs, `${file} links the Diagrams page`).toContain(diagrams);
+  it("presents all three products on both home pages", () => {
+    for (const base of ["/", "/es/"]) {
+      const home = read(fileOfUrl(base));
+      for (const name of ["Diagrams", "Forge", "IDE"]) {
+        expect(home).toContain(`href="${base}${name.toLowerCase()}/"`);
+        expect(home).toContain(`Meltemi ${name}`);
+      }
+    }
+  });
+
+  it("links the restricted release and shows the Forge setup commands", () => {
+    for (const url of ["/forge/", "/es/forge/"]) {
+      const guide = read(fileOfUrl(url));
+      expect(guide).toMatch(/private Forge repository|repositorio privado/);
+      expect(guide).toContain("https://github.com/askenaz-dev/meltemi-forge/releases/latest");
+      expect(guide).toContain("Start-Meltemi.ps1");
+      expect(guide).toContain("python -m pip install .");
+      expect(guide).toContain("meltemi-forge init");
+    }
+  });
+
+  it("offers a local, on-demand film in the language of the page", () => {
+    for (const lang of ["en", "es"]) {
+      const home = read(lang === "en" ? "index.html" : "es/index.html");
+      const video = tags(home).find((tag) => tag.name === "video")?.attrs;
+      expect(video).toMatchObject({
+        controls: "",
+        preload: "none",
+        src: `/media/tour-${lang}.mp4`,
+        poster: `/media/tour-${lang}.webp`,
+      });
+      expect(video).not.toHaveProperty("autoplay");
+      expect(home).toMatch(/<details>\s*<summary>[^<]+<\/summary>\s*<ol>/);
+      expect(statSync(join(PUBLIC, video!.src!)).size).toBeLessThan(25 * 1024 * 1024);
     }
   });
 
@@ -270,7 +297,7 @@ describe("self-hosted scripts and no external resource", () => {
   it("sets the policy headers on every path", () => {
     expect(headersFor("/*")).toEqual({
       "content-security-policy":
-        "default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'",
+        "default-src 'none'; script-src 'self'; img-src 'self'; media-src 'self' blob:; connect-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'",
       "referrer-policy": "strict-origin-when-cross-origin",
       "x-content-type-options": "nosniff",
       "permissions-policy": "camera=(), microphone=(), geolocation=()",
@@ -355,7 +382,7 @@ describe("the old addresses keep answering", () => {
     for (const file of ALL_HTML) {
       const url = pageUrl(file);
       for (const tag of tags(read(file))) {
-        for (const attr of ["href", "src"]) {
+        for (const attr of ["href", "src", "poster", "srcset"]) {
           const value = tag.attrs[attr];
           if (value === undefined) continue;
           const t = target(value, url);
@@ -445,6 +472,14 @@ describe("the site links the documentation portal", () => {
       if (!headerLinks(read(file)).includes(want)) problems.push(`${url}: no Docs link to ${want}`);
     }
     expect(problems).toEqual([]);
+  });
+
+  it("links the local Forge guide from every header", () => {
+    for (const file of ALL_HTML) {
+      expect(headerLinks(read(file)), file).toContain(
+        isSpanish(pageUrl(file)) ? "/es/forge/" : "/forge/",
+      );
+    }
   });
 
   it("leads the Diagrams page's documentation buttons to the portal's Diagrams section", () => {
@@ -914,6 +949,7 @@ describe("the sea's styles", () => {
 /** The pages whose hero moves, and the state each one draws; every other page is still. */
 const ANIMATED: Readonly<Record<string, SeaState>> = {
   "/": "home",
+  "/forge/": "home",
   "/ide/": "ide",
   "/ide/method/": "ide",
   "/ide/agents/": "ide",
@@ -1065,7 +1101,7 @@ describe("a sea in every hero", () => {
     expect(offenders, "pages without their sea").toEqual([]);
   });
 
-  it("gives the six product pages and their twins a moving sea", () => {
+  it("gives the product pages and their twins a moving sea", () => {
     const moving = PAGES.filter((f) => seaState(read(f)) !== "still")
       .map(pageUrl)
       .sort();
@@ -1358,6 +1394,7 @@ const STATE_AS_IT_IS = {
     ["Desktop client", "In development"],
     ["Language, command line, VS Code extension, app in the browser", "Built"],
     ["Account, projects kept between devices, sharing, live collaboration", "Live"],
+    ["Profiles for Claude Code", "Published"],
     ["Sign-in with GitHub or Google", "Live"],
   ],
   "es/index.html": [
@@ -1368,6 +1405,7 @@ const STATE_AS_IT_IS = {
       "Cuenta, proyectos guardados entre dispositivos, uso compartido, colaboración en vivo",
       "En producción",
     ],
+    ["Perfiles para Claude Code", "Publicado"],
     ["Inicio de sesión con GitHub o Google", "En producción"],
   ],
   "diagrams/index.html": [
@@ -1414,7 +1452,7 @@ describe("the family's state, as the products ship it", () => {
       "$1pending$2◔$3In development",
     );
     const rows = rowsOf(stale, "state");
-    expect(rows[4]).toEqual([
+    expect(rows.at(-1)).toEqual([
       "The family",
       "Sign-in with GitHub or Google",
       "In development",

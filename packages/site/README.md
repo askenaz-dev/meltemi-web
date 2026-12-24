@@ -16,12 +16,13 @@ Written by the OpenSpec change
 
 ```
 public/
-├── index.html  es/index.html              the family's home: one brand, two products
+├── index.html  es/index.html              the family home, walkthrough and film
 ├── ide/  es/ide/                          the Meltemi IDE: index, method/, agents/, downloads/
 ├── diagrams/  es/diagrams/                Meltemi Diagrams: open the app, install, the account
+├── forge/  es/forge/                      Meltemi Forge: installation, profiles, first session
 ├── privacy/  terms/  es/privacy/  es/terms/
 ├── 404.html                               English, with a way to the Spanish home
-├── media/                                 the IDE's two screenshots and the three brand SVGs
+├── media/                                 screenshots, product marks, MP4 films and posters
 ├── tokens.css  site.css                   the IDE's tokens; the site's one stylesheet
 └── _headers  _redirects                   the policy of every path; the old addresses
 ```
@@ -66,6 +67,23 @@ reaches, and states the inventory; the downloads pages name no version; and **no
 3. A new page is `public/<name>/index.html` and `public/es/<name>/index.html`, linked from the
    navigation or the page that introduces it.
 4. Run `pnpm site:dev` and read the page in both languages, then `pnpm test`.
+
+## The product tour
+
+The homes use native radio controls to show the onboarding example in three steps. The player
+loads the corresponding `media/tour-{en,es}.mp4` on request. If the server returns the entire
+file without a seekable range, `src/site.ts` uses a local Blob for seeking. Each film has a WebP
+poster and a text version on the page. The browser suite checks both languages.
+
+The 40-second films were rendered with HyperFrames 0.10.69 at 1280 × 720, 30 fps. The source
+material comes from Forge's `docs/examples/ide-session/onboarding.meltemi` and
+`docs/windows-quickstart.md`. The drawings are exports from the Diagrams CLI. The composer and
+saved revision panel use the IDE's `desktop/ui/tests/forge-browser.mjs` fixture with the onboarding
+example. The films are static assets in the site build.
+
+The Forge symbols come from `marca/simbolos/{claro,oscuro}.svg` in Forge at
+`64c34f4387d172869525b907851fe48c249a1454`. The Diagrams glyph comes from
+`brand/meltemi-diagrams-glyph.svg` in Diagrams at `43cb160451f21cc91134456f1ac9f72192e1872f`.
 
 ## The tokens
 

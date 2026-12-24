@@ -42,7 +42,7 @@ body {
   display: flex;
   align-items: center;
   gap: var(--sp-4);
-  min-height: 56px;
+  min-height: 68px;
   flex-wrap: wrap;
 }
 
@@ -51,14 +51,15 @@ body {
   align-items: center;
   gap: var(--sp-2);
   font-weight: 600;
+  font-size: 1.25rem;
   letter-spacing: 0.01em;
   color: var(--text);
   text-decoration: none;
 }
 
 .brand img {
-  width: 26px;
-  height: 26px;
+  width: 34px;
+  height: 34px;
 }
 
 .top nav {
@@ -69,10 +70,14 @@ body {
 }
 
 .top nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-min);
   color: var(--text-muted);
   text-decoration: none;
-  font-size: var(--fs-dense);
-  padding: var(--sp-1) var(--sp-2);
+  font-size: var(--fs-body);
+  padding: var(--sp-1) var(--sp-3);
   border-radius: var(--radius-control);
 }
 
@@ -80,6 +85,27 @@ body {
 .top nav a[aria-current="page"] {
   color: var(--text);
   background: var(--surface-2);
+}
+
+.top nav a[aria-current="page"] {
+  box-shadow: inset 0 -2px var(--accent);
+}
+
+@media (max-width: 760px) {
+  .top .wrap {
+    padding-block: var(--sp-2);
+    gap: var(--sp-1);
+  }
+
+  .top nav {
+    width: 100%;
+    gap: var(--sp-1);
+  }
+
+  .top nav a {
+    padding-inline: var(--sp-2);
+    flex: 1 0 auto;
+  }
 }
 
 .lang {
@@ -313,8 +339,8 @@ html.sea .sea-boat {
   z-index: 2;
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: var(--touch-min);
+  height: var(--touch-min);
   padding: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius-control);
@@ -357,9 +383,10 @@ html.sea-paused *::after {
 
 .hero h1 {
   margin: 0 0 var(--sp-2);
-  font-size: clamp(1.6rem, 1.2rem + 2vw, 2.4rem);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  font-size: clamp(2rem, 1.3rem + 2.5vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
 .hero .motto {
@@ -370,6 +397,8 @@ html.sea-paused *::after {
 
 .hero p {
   max-width: 68ch;
+  font-size: 1.0625rem;
+  color: var(--text-muted);
 }
 
 .actions {
@@ -404,11 +433,32 @@ html.sea-paused *::after {
 .btn.primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #ffffff;
+  color: var(--surface);
 }
 
 .btn:hover {
   border-color: var(--focus);
+  transform: translateY(-2px);
+}
+
+.btn.primary:hover {
+  background: var(--focus);
+}
+
+.btn:active {
+  transform: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .btn.primary {
+    color: var(--bg);
+  }
+}
+
+.btn,
+.top nav a,
+.tool a {
+  transition: color 180ms, background-color 180ms, border-color 180ms, transform 180ms;
 }
 
 /* ---- sections -------------------------------------------------------------- */
@@ -453,10 +503,11 @@ summary:focus-visible {
 .grid {
   display: grid;
   gap: var(--sp-4);
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
 }
 
 .card {
+  min-width: 0;
   border: 1px solid var(--hair);
   border-radius: var(--radius-panel);
   background: var(--surface);
@@ -605,6 +656,395 @@ details {
 summary {
   cursor: pointer;
   font-weight: 500;
+  line-height: 1.5;
+  padding-block: var(--sp-3);
+}
+
+/* ---- the family and the onboarding example --------------------------------- */
+
+.family .wrap {
+  width: min(1180px, 100% - 2 * var(--sp-6));
+}
+
+.family .hero.sea {
+  --sea-band: clamp(8rem, 21vh, 13rem);
+  padding-top: clamp(2rem, 5vw, 4.5rem);
+}
+
+.family .hero .wrap,
+.film {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.family h1 {
+  font-size: clamp(2.5rem, 4.5vw, 4.25rem);
+  margin-bottom: var(--sp-6);
+  line-height: 1.04;
+}
+
+.intro p {
+  max-width: 46ch;
+  font-size: clamp(1rem, 1.35vw, 1.1875rem);
+}
+
+.intro .actions {
+  margin-top: var(--sp-8);
+}
+
+.intro .btn {
+  min-height: 48px;
+  font-size: var(--fs-body);
+}
+
+.intro .btn span {
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-dense);
+}
+
+.walkthrough {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-content: start;
+  gap: var(--sp-2);
+  min-width: 0;
+  margin: 0;
+  padding: var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+
+.walkthrough input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+.walkthrough label,
+.product-name,
+.tool h3 a {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-weight: 600;
+}
+
+.walkthrough label {
+  justify-content: center;
+  min-height: var(--touch-min);
+  color: var(--text-muted);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  transition: background-color 180ms, color 180ms;
+}
+
+.walkthrough label:hover {
+  background: var(--surface-2);
+}
+
+.walkthrough input:checked + label {
+  color: var(--text);
+  background: var(--panel);
+  box-shadow: inset 0 -2px var(--accent);
+}
+
+.walkthrough input:focus-visible + label {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.walkthrough img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.step {
+  grid-area: 2 / 1 / 3 / -1;
+  min-width: 0;
+  visibility: hidden;
+}
+
+#show-diagrams:checked ~ #step-diagrams,
+#show-forge:checked ~ #step-forge,
+#show-ide:checked ~ #step-ide {
+  visibility: visible;
+}
+
+.sample {
+  display: grid;
+  align-content: center;
+  gap: var(--sp-3);
+  min-height: 178px;
+  padding: var(--sp-4);
+  border-radius: var(--radius-control);
+  background: var(--panel);
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.sample b {
+  color: var(--info);
+}
+
+.sample code {
+  font-size: var(--fs-body);
+}
+
+.sample .source {
+  font-size: var(--fs-view);
+  color: var(--text);
+}
+
+.step p {
+  padding: var(--sp-4) var(--sp-2) var(--sp-1);
+  margin: 0;
+  font-size: 1rem;
+}
+
+.flow,
+.profile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+.flow span,
+.profile span {
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  padding: var(--sp-3) var(--sp-2);
+  color: var(--text);
+  text-align: center;
+  font-weight: 500;
+}
+
+.flow svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.flow span:nth-child(3):not(:last-child) {
+  border-color: var(--accent);
+  background: var(--tint-info);
+}
+
+.profile code {
+  display: block;
+  margin-top: var(--sp-1);
+  color: var(--info);
+}
+
+@keyframes step-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+html.motion .step {
+  transition: opacity 180ms, visibility 180ms;
+  opacity: 0;
+}
+
+html.motion #show-diagrams:checked ~ #step-diagrams,
+html.motion #show-forge:checked ~ #step-forge,
+html.motion #show-ide:checked ~ #step-ide {
+  opacity: 1;
+}
+
+html.motion #show-ide:checked ~ #step-ide .flow span:nth-child(3),
+html.motion #show-forge:checked ~ #step-forge .profile span {
+  animation: step-enter 320ms ease-out;
+}
+
+.family main {
+  padding-top: var(--sp-8);
+}
+
+.family h2,
+.forge-guide h2 {
+  font-size: clamp(1.6rem, 2.4vw, 2.125rem);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin-bottom: var(--sp-6);
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-6);
+}
+
+.tool {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+  padding-top: var(--sp-4);
+  font-size: 1rem;
+}
+
+.tool h3 a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 1.25rem;
+  min-height: var(--touch-min);
+}
+
+.tool img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.tool svg {
+  margin-left: auto;
+  color: var(--accent);
+  transition: transform 180ms ease-out;
+}
+
+.tool h3 a:hover {
+  color: var(--accent);
+}
+
+.tool h3 a:hover svg {
+  transform: translateX(4px);
+}
+
+.tool p {
+  margin: var(--sp-2) 0 var(--sp-3);
+  color: var(--text-muted);
+}
+
+.tool > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.film {
+  grid-template-columns: 1fr 1.8fr;
+  margin-top: clamp(3rem, 7vw, 6rem);
+  font-size: 1rem;
+}
+
+.film video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-panel);
+  background: var(--panel);
+}
+
+.film video:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.film h2 {
+  scroll-margin-top: var(--sp-6);
+}
+
+.film details {
+  margin-top: var(--sp-4);
+  padding-block: 0;
+}
+
+.film ol {
+  padding-left: var(--sp-6);
+  margin-top: 0;
+}
+
+.film li + li {
+  margin-top: var(--sp-2);
+}
+
+.product-name {
+  margin-bottom: var(--sp-4);
+  font-size: var(--fs-view);
+}
+
+.product-name img {
+  display: block;
+}
+
+.forge-guide {
+  font-size: 1rem;
+}
+
+.forge-guide h2 {
+  scroll-margin-top: var(--sp-6);
+}
+
+.forge-guide pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .family .hero .wrap,
+  .film {
+    grid-template-columns: 1fr;
+  }
+
+  .family h1,
+  .intro p {
+    max-width: 100%;
+  }
+
+  .tools {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .family .wrap {
+    width: calc(100% - 2 * var(--sp-4));
+  }
+
+  .walkthrough {
+    padding: var(--sp-2);
+    gap: var(--sp-1);
+  }
+
+  .walkthrough label {
+    gap: var(--sp-1);
+    font-size: var(--fs-dense);
+  }
+
+  .walkthrough img {
+    width: 18px;
+    height: 18px;
+  }
+
+  .sample {
+    padding: var(--sp-2);
+  }
+
+  .flow,
+  .profile {
+    gap: var(--sp-1);
+    font-size: var(--fs-dense);
+  }
+
+  .flow span {
+    padding-inline: var(--sp-1);
+  }
+
+  .profile code {
+    font-size: var(--fs-dense);
+  }
 }
 
 /* ---- footer ---------------------------------------------------------------- */

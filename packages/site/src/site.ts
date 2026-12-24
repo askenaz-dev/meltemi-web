@@ -205,6 +205,42 @@ async function sail(surface: HTMLCanvasElement, name: string): Promise<void> {
   });
 }
 
+// Keep the anchor usable without JavaScript and the native controls available if play is blocked.
+const film = document.querySelector("video");
+if (film) {
+  document.querySelector("[data-watch]")?.addEventListener("click", () => {
+    film.focus({ preventScroll: true });
+    void film.play().catch(() => film.focus());
+  });
+
+  // Some static servers return the whole MP4 for a range request. Chrome can play
+  // that response but cannot seek it. Reuse the local asset as a seekable Blob.
+  film.addEventListener(
+    "loadedmetadata",
+    async () => {
+      if (film.seekable.length && film.seekable.end(0) > 0) return;
+      const response = await fetch(film.src).catch(() => undefined);
+      if (!response?.ok) return;
+      const blob = await response.blob().catch(() => undefined);
+      if (!blob?.size || film.ended) return;
+      const resume = !film.paused;
+      const time = film.currentTime;
+      const url = URL.createObjectURL(blob);
+      film.addEventListener(
+        "loadedmetadata",
+        () => {
+          URL.revokeObjectURL(url);
+          film.currentTime = time;
+          if (resume) void film.play().catch(() => film.focus());
+        },
+        { once: true },
+      );
+      film.src = url;
+    },
+    { once: true },
+  );
+}
+
 if (state && state !== "still" && canvas) {
   if (!reduced) {
     reveal();
